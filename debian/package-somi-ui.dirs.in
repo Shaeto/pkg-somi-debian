@@ -1,0 +1,7 @@
+etc/apache2/sites-available
+etc/apache2/conf.d/somi.d
+
+var/lib/${package_folder}
+var/lib/${package_folder}/conf/backup
+
+usr/share/${package_folder}/patches/ui

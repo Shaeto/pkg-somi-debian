@@ -1,0 +1,8 @@
+#!/bin/bash
+if   [ "configure" = "$1" ] && [ "." = ".$2" ]; then  shift ; set -- "1" "$@"
+elif [ "configure" = "$1" ] && [ "." != ".$2" ]; then shift ; set -- "2" "$@"
+fi
+
+if [ -d /usr/share/${package_folder}/web ]; then
+  ln -sf /usr/share/doc/${package_folder}/manual /usr/share/${package_folder}/web/ || :
+fi

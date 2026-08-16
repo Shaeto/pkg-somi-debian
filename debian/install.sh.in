@@ -1,0 +1,75 @@
+#!/bin/bash
+
+BUILD_ROOT=$(pwd)/debian/tmp
+PERL_VENDORARCH=$(perl -MConfig -e 'print substr($Config{vendorarch},1)')
+ROUTER_VERSION=$(dpkg-parsechangelog -S version)
+
+# Create the target build directory hierarchy
+mkdir -p $BUILD_ROOT/usr/{bin,sbin}
+mkdir -p $BUILD_ROOT/var/{log,run,lib}/${package_folder}
+mkdir -p $BUILD_ROOT/var/lib/${package_folder}/{conf,support,patches/state}
+mkdir -p $BUILD_ROOT/usr/share/${package_folder}/patches/{core,ui}
+mkdir -p $BUILD_ROOT/var/lib/${package_folder}/conf/backup
+mkdir -p $BUILD_ROOT/var/lib/${package_folder}/stash
+mkdir -p $BUILD_ROOT/var/lib/${package_folder}/scripts/sandbox
+#mkdir -p $BUILD_ROOT/var/lib/${package_folder}/support
+# dicom cache
+mkdir -p $BUILD_ROOT/var/${package_folder}
+# application related cache
+mkdir -p $BUILD_ROOT/var/cache/${package_folder}
+# httpd config
+mkdir -p $BUILD_ROOT/etc/apache2/conf.d/somi.d
+mkdir -p $BUILD_ROOT/etc/apache2/sites-available
+
+# logrotate config
+# mkdir -p $BUILD_ROOT/etc/logrotate.d
+# create certificates cache
+mkdir -p $BUILD_ROOT/var/lib/${package_folder}/pki/tls/certs
+mkdir -p $BUILD_ROOT/var/lib/${package_folder}/pki/tls/private
+mkdir -p $BUILD_ROOT/var/lib/${package_folder}/pki/CA/certs
+mkdir -p $BUILD_ROOT/var/lib/${package_folder}/pki/CA/private
+# create dcm connect certificate
+mkdir -p $BUILD_ROOT/var/lib/${package_folder}/proxy
+/usr/bin/make DESTDIR=$BUILD_ROOT install
+#install -m 755 src/somid $BUILD_ROOT/{_prefix}/bin
+
+# systemd services
+mkdir -p $BUILD_ROOT/lib/systemd/system
+install -m644 conf/systemd/somid.service $BUILD_ROOT/lib/systemd/system/somid.service
+install -m644 conf/systemd/dcmipcd.service $BUILD_ROOT/lib/systemd/system/dcmipcd.service
+install -m644 conf/systemd/dcmworkd.service $BUILD_ROOT/lib/systemd/system/dcmworkd.service
+install -m644 conf/systemd/dcmauditd.service $BUILD_ROOT/lib/systemd/system/dcmauditd.service
+install -m644 conf/systemd/dcmadmind.service $BUILD_ROOT/lib/systemd/system/dcmadmind.service
+install -m644 conf/systemd/dcmstatd.service $BUILD_ROOT/lib/systemd/system/dcmstatd.service
+
+# add vendor specific dictionaries to dcmtk search path
+mkdir -p $BUILD_ROOT/usr/share/dcmtk
+cp -f $BUILD_ROOT/usr/share/${package_folder}/somi.dic $BUILD_ROOT/usr/share/dcmtk/vendor.dic
+# install state reporting cron task
+mkdir -p $BUILD_ROOT/etc/cron.d
+install -m644 conf/crontab/somi_report_state $BUILD_ROOT/etc/cron.d/somi_report_state
+# install tmpfiles.d rules
+mkdir -p $BUILD_ROOT/etc/tmpfiles.d
+install -m 644 conf/tmpfiles/somi.tmpfiles.conf $BUILD_ROOT/etc/tmpfiles.d/somi.conf
+install -d -m 750 $BUILD_ROOT/run/${package_folder}/session/php
+
+# install apache config for SOMI UI
+install -m644 conf/httpd/somi.conf $BUILD_ROOT/etc/apache2/sites-available/${package_folder}.conf
+install -m644 conf/httpd/somi_access.conf $BUILD_ROOT/etc/apache2/conf.d/somi.d/somi_access.conf
+echo "Define SOMI_DEBIAN debian" > $BUILD_ROOT/etc/apache2/conf.d/somi.d/general-platform.conf
+
+# install somi logrotate config
+mkdir -p $BUILD_ROOT/etc/logrotate.d
+install -m644 conf/logrotate/somilog $BUILD_ROOT/etc/logrotate.d/somilog
+# install somi openssl configuration
+install -m644 conf/openssl/openssl.conf $BUILD_ROOT/var/lib/${package_folder}/pki/openssl.conf
+# install list of remote support servers
+install -m644 conf/support/support_servers.list $BUILD_ROOT/var/lib/${package_folder}/support/servers.list
+# cleanup perl libs install
+find $BUILD_ROOT/$PERL_VENDORARCH/ -type f -name .packlist -exec rm -f {} \;
+find $BUILD_ROOT/$PERL_VENDORARCH/ -depth -type d -exec rmdir {} 2>/dev/null \;
+# touch "factory clean" flags
+echo "1" > $BUILD_ROOT/var/lib/${package_folder}/runwizard
+
+# make version info
+echo "$ROUTER_VERSION" > $BUILD_ROOT/var/lib/${package_folder}/version

@@ -1,0 +1,8 @@
+#!/bin/bash
+if   [ "remove" = "$1" ]; then  shift ; set -- "0" "$@"
+elif [ "upgrade" = "$1" ]; then shift ; set -- "1" "$@"
+fi
+
+if [ $1 -eq 0 ]; then
+	rm -f /var/lib/${package_folder}/weasis
+fi

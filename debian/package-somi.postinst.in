@@ -1,0 +1,82 @@
+#!/bin/bash
+
+if   [ "configure" = "$1" ] && [ "." = ".$2" ]; then  shift ; set -- "1" "$@"
+elif [ "configure" = "$1" ] && [ "." != ".$2" ]; then shift ; set -- "2" "$@"
+fi
+
+deb-systemd-helper enable 'dcmworkd.service' >/dev/null || true
+deb-systemd-helper enable 'dcmauditd.service' >/dev/null || true
+deb-systemd-helper enable 'dcmadmind.service' >/dev/null || true
+deb-systemd-helper enable 'dcmstatd.service' >/dev/null || true
+deb-systemd-helper enable 'somid.service' >/dev/null || true
+deb-systemd-helper enable 'dcmipcd.service' >/dev/null || true
+
+if [ -d /var/${package_folder} ] ; then
+    /bin/chown somi:somi /var/${package_folder} || true
+else
+    mkdir /var/${package_folder} || true
+    /bin/chown somi:somi /var/${package_folder} || true
+fi
+
+if [ -d /var/${package_folder}/events ] ; then
+    /bin/chown somi:somi /var/${package_folder}/events || true
+else
+    mkdir /var/${package_folder}/events || true
+    /bin/chown somi:somi /var/${package_folder}/events || true
+fi
+
+if [ -d /var/log/${package_folder} ] ; then
+    /bin/chown -R somi:somi /var/log/${package_folder} || true
+else
+    mkdir /var/log/${package_folder} || true
+    /bin/chown -R somi:somi /var/log/${package_folder} || true
+fi
+
+if [ -d /var/lib/${package_folder} ] ; then
+    /bin/chown -R somi:somi /var/lib/${package_folder} || true
+else
+    mkdir /var/lib/${package_folder}
+    /bin/chown -R somi:somi /var/lib/${package_folder} || true
+fi
+
+if [ -d /var/cache/${package_folder} ] ; then
+    /bin/chown -R somi:somi /var/cache/${package_folder} || true
+else
+    mkdir /var/cache/${package_folder}
+    /bin/chown -R somi:somi /var/cache/${package_folder} || true
+fi
+
+if [ -d /var/run/${package_folder} ] ; then
+    /bin/chown -R somi:somi /var/run/${package_folder} || true
+fi
+
+/usr/share/${package_folder}/database/schema.install >> /var/log/${package_folder}/schema.install.log 2>&1 || :
+
+echo "0,15,30,45 * * * * /usr/bin/somi_gen_stats > /dev/null 2>&1" > /tmp/somi_crontab
+echo "0,15,30,45 * * * * /usr/bin/somi_gen_log_stats > /dev/null 2>&1" >> /tmp/somi_crontab
+echo "0,15,30,45 * * * * /usr/bin/somi_get_vna_stats > /dev/null 2>&1" >> /tmp/somi_crontab
+echo "5 5 * * * /usr/bin/somi_cleanup > /dev/null 2>&1" >> /tmp/somi_crontab
+echo "*/5 * * * * /usr/bin/somi_gen_graph > /dev/null 2>&1" >> /tmp/somi_crontab
+/usr/bin/crontab -u somi /tmp/somi_crontab || :
+rm -f /tmp/somi_crontab || :
+
+# run custom post install scripts
+if [ -d /usr/share/${package_folder}/patches/core ]; then
+( mkdir -p  /var/run/${package_folder}/patches
+  cd /usr/share/${package_folder}/patches/core
+  for i in *.post ; do
+    ./$i > "/var/run/${package_folder}/patches/core_${i}.log" 2>&1 || :
+  done
+)
+fi
+
+if [ -f /var/lib/${package_folder}/upgrading ] ; then
+  rm -f /var/lib/${package_folder}/upgrading 2>&1 || :
+fi
+
+deb-systemd-invoke restart 'dcmworkd.service' >/dev/null || true
+deb-systemd-invoke restart 'dcmauditd.service' >/dev/null || true
+deb-systemd-invoke restart 'dcmadmind.service' >/dev/null || true
+deb-systemd-invoke restart 'dcmstatd.service' >/dev/null || true
+deb-systemd-invoke restart 'somid.service' >/dev/null || true
+deb-systemd-invoke restart 'dcmipcd.service' >/dev/null || true

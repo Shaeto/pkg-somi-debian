@@ -1,0 +1,107 @@
+# configs
+etc/cron.d/somi_report_state
+etc/logrotate.d/somilog
+# var/lib/${package_folder}/pki/tls/certs/*
+var/lib/${package_folder}/pki/openssl.conf
+var/lib/${package_folder}/pki/tls/dh_1024_default.pem
+var/lib/${package_folder}/pki/tls/dh_2048_default.pem
+var/lib/${package_folder}/pki/tls/dh_4096_default.pem
+var/lib/${package_folder}/conf/loglevels.xml
+var/lib/${package_folder}/conf/logfactory.yml
+var/lib/${package_folder}/conf/backup.xml
+var/lib/${package_folder}/conf/database.xml
+var/lib/${package_folder}/conf/logger.cfg
+var/lib/${package_folder}/conf/tagMetaTable.xml
+var/lib/${package_folder}/support/*
+# var/lib/${package_folder}/scripts/${package_folder}/*
+var/lib/${package_folder}/runwizard
+var/lib/${package_folder}/version
+var/lib/${package_folder}/conf/hl7templates/*
+var/lib/${package_folder}/conf/templates/*
+
+# somi apps
+usr/bin/crt2xml
+usr/bin/img2dcmi
+usr/bin/checkdsi
+usr/bin/dcm2dsi
+usr/bin/dumpdsi
+usr/bin/somi_gen_stats
+usr/bin/somi_gen_graph
+usr/bin/somi_cleanup
+usr/bin/somi_admin_restart_httpd
+usr/bin/somi_backup_config
+usr/bin/somi_request_support
+usr/bin/somid_status
+usr/bin/somi_zip_study
+usr/bin/somi_iso_study
+usr/bin/somi_zip_logs
+usr/bin/somi_check_routes
+usr/bin/somi_watchdog
+usr/bin/somi_reportme
+usr/bin/somi_report_state
+usr/bin/hl7scu
+usr/bin/dcmipc
+usr/bin/somilua
+usr/bin/cdstudy
+usr/bin/somiscucheck
+usr/bin/somi_build_viewer
+usr/bin/somi-cli
+usr/bin/somi_find_dicom
+usr/bin/somiscu
+usr/bin/somi_update_creds
+usr/bin/somi_dcmpdf2img
+usr/bin/somi_ts2mpeg4
+usr/bin/somi_run_action
+usr/bin/somi_run_cond
+usr/bin/somiprop
+
+usr/sbin/somid
+usr/sbin/dcmipcd
+usr/sbin/dcmworkd
+usr/sbin/dcmauditd
+usr/sbin/dcmadmind
+usr/sbin/dcmstatd
+usr/sbin/dcmsuexec
+usr/sbin/somi_daemon
+
+# perl libs
+usr/share/perl5/*
+usr/lib/*/perl5/*
+
+# systemd services
+lib/systemd/system/somid.service
+lib/systemd/system/dcmipcd.service
+lib/systemd/system/dcmworkd.service
+lib/systemd/system/dcmauditd.service
+lib/systemd/system/dcmadmind.service
+lib/systemd/system/dcmstatd.service
+
+/etc/tmpfiles.d/*
+
+usr/share/${package_folder}/fhir.dic
+usr/share/${package_folder}/somi.dic
+usr/share/dcmtk/vendor.dic
+usr/share/${package_folder}/groups.dic
+usr/share/${package_folder}/dicom_wl.dic
+usr/share/${package_folder}/support/server.pub
+usr/share/${package_folder}/support/client.pub
+usr/share/${package_folder}/support/client
+usr/share/${package_folder}/support/client.crt
+usr/share/${package_folder}/tools/hl7/*
+usr/share/${package_folder}/tools/dicom/*
+usr/share/${package_folder}/tools/pki/*
+usr/share/${package_folder}/openapi/*
+usr/share/${package_folder}/schemas/*
+
+usr/share/doc/${package_folder}/ChangeLog
+usr/share/doc/${package_folder}/DicomConformance.doc
+
+# internationalization
+#usr/share/locale/*/*/${package_prefix}somi.mo
+
+# core patches
+usr/share/${package_folder}/patches/lib
+usr/share/${package_folder}/patches/core/*
+
+# database schema
+usr/share/${package_folder}/database/*

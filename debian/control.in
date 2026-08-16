@@ -1,0 +1,161 @@
+Priority: optional
+Maintainer: Evgeny Sabelskiy <evgeny.sabelskiy@yandex.ru>
+Source: ${package_prefix}somi
+Build-Depends: debhelper-compat (= 13),
+               tar,
+               gzip,
+               perl,
+               gpg,
+               cmake,
+               pandoc,
+               antlr4 (>= 4.9.2),
+               libantlr4-runtime-dev (>= 4.9),
+               libperl-dev,
+               libsystemd-dev,
+               libiberty-dev,
+               gettext,
+               coreutils,
+               ${package_prefix}somi-libpqxx-dev (>= 7.10),
+               libmsgpack-cxx-dev (>= 7.0.0),
+               libsqlite3-dev,
+               uuid-dev,
+               libpq-dev,
+               libssl-dev,
+               libxml2-dev,
+               libyaml-cpp-dev,
+               perl-modules,
+               binutils-dev,
+               libcap-dev,
+               libmemcached-dev,
+               doxygen,
+               liblua5.4-dev,
+               libjpeg62-turbo-dev | libjpeg-turbo8-dev,
+               libtiff-dev,
+               libpng-dev,
+               libmagick++-dev,
+               libcurl4-openssl-dev,
+               libjson-perl,
+               libjson-xs-perl,
+               libzip-dev,
+               zlib1g-dev,
+               libutfcpp-dev,
+               ${package_prefix}somi-libdcmtk-dev (= 3.7.0-5),
+               libmojolicious-perl (>= 7.21),
+# documentation
+               pandoc,
+# required for test units
+               libgd-perl,
+               libcgi-session-perl,
+               libdatetime-timezone-perl,
+               libintl-perl,
+               perlmagick
+Standards-Version: 3.8.2
+Homepage: http://www.novoscript.ru/
+
+Package: ${package_prefix}somi
+Section: utils
+Architecture: any
+Multi-Arch: no
+Depends: init-system-helpers,
+	cron,
+	zip,
+	unzip,
+	bzip2,
+	tar,
+	logrotate,
+	openssl,
+	openssh-client,
+	genisoimage,
+	libbinutils,
+	${package_prefix}somi-dcmtk (= 3.7.0-5),
+	libpng16-16,
+	libtiff6,
+	libjpeg62-turbo | libjpeg-turbo8,
+	libgost-astra,
+	libsqlite3-0,
+	libuuid1,
+	libzip4,
+	zlib1g,
+	perl-base,
+        perl-modules,
+	libproc-daemon-perl,
+	libxml-simple-perl,
+	liburi-perl,
+	libdata-uuid-perl,
+	libnet-ssleay-perl,
+	libio-socket-ssl-perl,
+	libmojolicious-perl,
+	libdatetime-format-strptime-perl,
+	libyaml-libyaml-perl,
+	libdbi-perl,
+	libdbd-pg-perl,
+	librrds-perl,
+	libcrypt-jwt-perl,
+	libterm-readline-gnu-perl,
+	${package_prefix}somi-libpqxx-7.10,
+	liblua5.4-0,
+        libyaml-cpp0.7,
+	libxml2,
+        libantlr4-runtime4.9,
+	libcurl4,
+	libmime-lite-perl,
+	libtext-csv-perl,
+	libtext-csv-xs-perl,
+	libfile-readbackwards-perl,
+	postgresql,
+	postgresql-contrib,
+	libnet-netmask-perl,
+	libxml-simple-perl,
+	libyaml-perl,
+	liblwp-protocol-https-perl,
+	libhttp-message-perl,
+	libpdf-api2-perl,
+	${shlibs:Depends},
+	${misc:Depends}
+Description: SOMI medical data processing and routing system
+ .
+ #######################################################################
+
+Package: ${package_prefix}somi-ui
+Section: utils
+Architecture: any
+Depends: apache2,
+	${package_prefix}somi,
+	perl,
+	libintl-perl,
+	libnet-ldap-perl,
+	libcgi-session-perl,
+	libdbd-sqlite3-perl,
+	libdatetime-timezone-perl,
+	liblocale-codes-perl,
+	libdatetime-perl,
+	libxml-simple-perl,
+	libhtml-parser-perl,
+	libwww-perl,
+	libapache2-mod-perl2,
+	libjson-perl,
+        libjson-maybexs-perl,
+	libarchive-zip-perl,
+	libcompress-raw-zlib-perl,
+# used only by Network.pm
+	libtry-tiny-perl,
+	libxml-libxml-perl,
+	libclass-load-perl,
+	libxml-xpath-perl,
+# used by SecureCORS.pm only
+	liblist-moreutils-perl,
+	${misc:Depends}
+Description: Web administration for SOMI
+
+Package: ${package_prefix}somi-manual
+Section: utils
+Architecture: any
+Depends: ${package_prefix}somi-ui, ${misc:Depends}
+Description: Users guide for SOMI
+
+Package: ${package_prefix}somi-weasis
+Section: utils
+Architecture: any
+Depends: ${package_prefix}somi-ui, ${misc:Depends}
+Description: DICOM Viewer based on Weasis for the SOMI
+

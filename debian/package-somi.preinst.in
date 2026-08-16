@@ -1,0 +1,40 @@
+#!/bin/bash
+
+if   [ "install" = "$1" ]; then
+    # check if user somi is available
+    /usr/bin/id somi > /dev/null 2>&1
+    if [ $? -eq 1 ]; then
+	/usr/sbin/useradd -d /var/${package_folder} -r -s "/usr/sbin/nologin" somi > /dev/null 2>&1 || true
+	/usr/sbin/groupadd -f somi > /dev/null 2>&1 || true
+	mkdir -p /var/${package_folder} || true
+	chown somi:somi /var/${package_folder} || true
+	if [ -x /usr/sbin/usermac ] ; then
+	    /usr/sbin/usermac -z somi > /dev/null || true
+	fi
+    fi
+    # check if user dcmproxy is available
+    /usr/bin/id dcmproxy > /dev/null 2>&1
+    if [ $? -eq 1 ]; then
+	/usr/sbin/useradd -d /home/dcmproxy --user-group -m -r -s "/usr/sbin/nologin" dcmproxy > /dev/null 2>&1 || true
+	/bin/mkdir -p /home/dcmproxy/.ssh > /dev/null 2>&1 || true
+        if [ ! -e /home/dcmproxy/.ssh/id_rsa ] ; then
+	    /usr/bin/ssh-keygen -q -t rsa -b 4096 -N '' -f /home/dcmproxy/.ssh/id_rsa > /dev/null 2>&1 || true
+        fi
+	/bin/chown -R dcmproxy:dcmproxy /home/dcmproxy/.ssh > /dev/null 2>&1 || true
+	if [ -x /usr/sbin/usermac ] ; then
+	    /usr/sbin/usermac -z dcmproxy > /dev/null || true
+	fi
+    fi
+elif [ "$1" = "upgrade" ] ; then
+    deb-systemd-invoke stop 'dcmworkd.service' >/dev/null || true
+    deb-systemd-invoke stop 'dcmauditd.service' >/dev/null || true
+    deb-systemd-invoke stop 'dcmadmind.service' >/dev/null || true
+    deb-systemd-invoke stop 'dcmstatd.service' >/dev/null || true
+    deb-systemd-invoke stop 'somid.service' >/dev/null || true
+    deb-systemd-invoke stop 'dcmipcd.service' >/dev/null || true
+
+    # removed services
+    # deb-systemd-invoke stop 'dcmweb20.service' >/dev/null || true
+    # deb-systemd-invoke stop 'hl7routed.service' >/dev/null || true
+    # deb-systemd-invoke stop 'dcmhl7d.service' >/dev/null || true
+fi

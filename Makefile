@@ -1,0 +1,105 @@
+PACKAGE_OWNER ?=
+PACKAGE_FOLDER ?= somi
+ifeq ($(PACKAGE_OWNER),)
+  PACKAGE_PREFIX =
+else
+  PACKAGE_PREFIX = $(PACKAGE_OWNER)-
+endif
+ROOT_DIR := $(dir $(realpath $(lastword $(MAKEFILE_LIST))))
+
+# data for access and downloading the SOMI main package
+SOMI_GIT_REF ?= b8d779b5c07529dbce00aadfc70a17d581719a54
+SOMI_FILENAME = SOURCES/$(PACKAGE_PREFIX)somi-$(SOMI_GIT_REF).tar.gz
+
+# data for access and downloading the SOMI manual package
+MANUAL_GIT_REF ?= d8d2e95363d6773721e0f34ffb1303ff552338ca
+MANUAL_FILENAME = SOURCES/$(PACKAGE_PREFIX)somi-manual-$(MANUAL_GIT_REF).tar.gz
+
+SOMI_SRC_REPOSITORY = https://codeload.sourcecraft.tech/evgeny-sabelskiy/somi/tarball/refs/heads/$(SOMI_GIT_REF)
+SOMI_DOC_REPOSITORY = https://codeload.sourcecraft.tech/evgeny-sabelskiy/doc-somi/tarball/refs/heads/$(MANUAL_GIT_REF)
+REPO_SOURCE_TYPE = http
+
+ifeq ($(REPO_SOURCE_TYPE),http)
+$(info Download source from http git archive)
+$(SOMI_FILENAME):
+	mkdir -p SOURCES
+	/usr/bin/curl -sSL -o "$(SOMI_FILENAME)" $(SOMI_SRC_REPOSITORY)
+	tar -tzf $(SOMI_FILENAME) || rm -f $(SOMI_FILENAME)
+else ifeq ($(REPO_SOURCE_TYPE),git)
+$(info Download source from git archive)
+$(SOMI_FILENAME):
+	mkdir -p SOURCES
+	rm -rf SOURCES/$(SOMI_GIT_REF)
+	git clone -- $(SOMI_SRC_REPOSITORY) SOURCES/$(SOMI_GIT_REF)/
+	cd SOURCES/$(SOMI_GIT_REF) && git checkout $(SOMI_GIT_REF)
+	cd SOURCES/$(SOMI_GIT_REF) && rm -rf .git
+	tar -czf $(SOMI_FILENAME) -C SOURCES $(SOMI_GIT_REF)
+	rm -rf SOURCES/$(SOMI_GIT_REF)
+	tar -tzf $(SOMI_FILENAME) > /dev/null || rm -f $(SOMI_FILENAME)
+else ifeq ($(REPO_SOURCE_TYPE),local)
+$(info Use local repositories)
+$(SOMI_FILENAME):
+	mkdir -p SOURCES
+	rm -rf SOURCES/$(SOMI_GIT_REF)
+	cd $(SOMI_SRC_REPOSITORY) && git archive -o $(ROOT_DIR)/$(SOMI_FILENAME) --prefix=somi/ $(SOMI_GIT_REF)
+	tar -tzf $(SOMI_FILENAME) > /dev/null || rm -f $(SOMI_FILENAME)
+else
+exit 1
+endif
+
+ifeq ($(REPO_SOURCE_TYPE),http)
+$(info Download source from http git archive)
+$(MANUAL_FILENAME):
+	mkdir -p SOURCES
+	/usr/bin/curl -sSL -o "$(MANUAL_FILENAME)" $(SOMI_DOC_REPOSITORY)
+	tar -tzf $(MANUAL_FILENAME) || rm -f $(MANUAL_FILENAME)
+else ifeq ($(REPO_SOURCE_TYPE),git)
+$(info Download source from git archive)
+$(MANUAL_FILENAME):
+	mkdir -p SOURCES
+	rm -rf SOURCES/$(MANUAL_GIT_REF)
+	git clone -- $(SOMI_DOC_REPOSITORY) SOURCES/$(MANUAL_GIT_REF)/
+	cd SOURCES/$(MANUAL_GIT_REF) && git checkout $(MANUAL_GIT_REF)
+	cd SOURCES/$(MANUAL_GIT_REF) && rm -rf .git
+	tar -czf $(MANUAL_FILENAME) -C SOURCES $(MANUAL_GIT_REF)
+	rm -rf SOURCES/$(MANUAL_GIT_REF)
+	tar -tzf $(MANUAL_FILENAME) > /dev/null || rm -f $(MANUAL_FILENAME)
+else ifeq ($(REPO_SOURCE_TYPE),local)
+$(MANUAL_FILENAME):
+	mkdir -p SOURCES
+	rm -rf SOURCES/$(MANUAL_GIT_REF)
+	cd $(SOMI_DOC_REPOSITORY) && git archive -o $(ROOT_DIR)/$(MANUAL_FILENAME) --prefix=doc-somi/ $(MANUAL_GIT_REF)
+	tar -tzf $(MANUAL_FILENAME) > /dev/null || rm -f $(MANUAL_FILENAME)
+else
+exit 1
+endif
+
+sources: $(SOMI_FILENAME) $(MANUAL_FILENAME)
+
+control-stamp: debian/control.in debian/rules.in
+	date >control-stamp
+
+prepare: control-stamp
+	if [ -e build ] ; then rm -rf build ; fi
+	mkdir -p build/deb/somi
+	cp -af debian build/deb/somi
+	cd build/deb/somi/debian ; for f in $$(ls -1 package-*.in); do mv -f $$f $$(echo $$f | sed -e "s/^package-/$(PACKAGE_PREFIX)/g") ; done
+	cd build/deb/somi/debian ; for f in $$(ls -1 *.in | sed -e "s/\.in$$//"); do sed \
+	    -e "s/\$${package_owner}/$(PACKAGE_OWNER)/g" \
+	    -e "s/\$${package_folder}/$(PACKAGE_FOLDER)/g" \
+	    -e "s/\$${package_prefix}/$(PACKAGE_PREFIX)/g" \
+	    $$f.in > $$f ; rm -f $$f.in ; done
+	ln -s ../../$(FILENAME) build/deb/$(PACKAGE_PREFIX)somi_$$(dpkg-parsechangelog -l build/deb/somi/debian/changelog -S version | sed -e "s/\-[0-9]\+//").orig.tar.gz
+	cd build/deb/somi ; tar -xzf ../../../$(SOMI_FILENAME) --strip-components=1
+	cd build/deb/somi/doc/manual ; tar -xzf ../../../../../$(MANUAL_FILENAME) --strip-components=1
+
+deb: sources prepare
+	@if [ -n "$$DH_BSIGN_KEYID" ]; then apt-get install --no-install-recommends -y bsign ; fi
+	cd build/deb/somi ; sudo mk-build-deps -i -t "apt-get --no-install-recommends -y"
+	cd build/deb/somi ; dpkg-buildpackage --build=binary -uc -us -j$(shell nproc)
+
+clean:
+	rm -f control-stamp
+	if [ -e build ] ; then rm -rf build ; fi
+	if [ -e $(SOMI_FILENAME) ] ; then rm -f $(SOMI_FILENAME) ; fi
+	if [ -e $(MANUAL_FILENAME) ] ; then rm -f $(MANUAL_FILENAME) ; fi

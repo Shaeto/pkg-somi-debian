@@ -1,0 +1,11 @@
+/etc/cron.d/somi_report_state
+/etc/logrotate.d/somilog
+/var/lib/${package_folder}/pki/openssl.conf
+/var/lib/${package_folder}/pki/tls/dh_1024_default.pem
+/var/lib/${package_folder}/pki/tls/dh_2048_default.pem
+/var/lib/${package_folder}/pki/tls/dh_4096_default.pem
+/var/lib/${package_folder}/conf/database.xml
+/var/lib/${package_folder}/conf/tagMetaTable.xml
+/var/lib/${package_folder}/support/servers.list
+/var/lib/${package_folder}/runwizard
+/var/lib/${package_folder}/conf/logfactory.yml

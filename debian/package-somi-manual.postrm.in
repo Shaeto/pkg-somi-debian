@@ -1,0 +1,10 @@
+#!/bin/bash
+if   [ "remove" = "$1" ]; then  shift ; set -- "0" "$@"
+elif [ "upgrade" = "$1" ]; then shift ; set -- "1" "$@"
+fi
+
+if [ $1 -eq 0 ]; then
+  if [ -L /usr/share/${package_folder}/web/manual ]; then
+    rm -f /usr/share/${package_folder}/web/manual || :
+  fi
+fi

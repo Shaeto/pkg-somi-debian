@@ -1,0 +1,14 @@
+etc/apache2/sites-available/${package_prefix}somi.conf
+etc/apache2/conf.d/somi.d/*
+
+var/lib/${package_folder}/conf/dicomEditorFields.xml
+
+usr/share/${package_folder}/hl7.dic
+usr/share/${package_folder}/iso3166.json
+
+# usr/share/${package_folder}/patches/ui/*
+
+# internationalization
+usr/share/locale/*/*/${package_prefix}somi.mo
+
+/usr/share/${package_folder}/web/*

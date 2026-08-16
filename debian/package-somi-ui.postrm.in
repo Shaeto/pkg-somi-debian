@@ -1,0 +1,8 @@
+#!/bin/bash
+if   [ "remove" = "$1" ]; then  shift ; set -- "0" "$@"
+    /usr/sbin/a2dissite ${package_prefix}somi || true
+elif [ "upgrade" = "$1" ]; then shift ; set -- "1" "$@"
+fi
+
+#chgrp -R root /var/${package_prefix}somi || :
+#chgrp -R root /var/lib/${package_prefix}somi || :

@@ -1,0 +1,36 @@
+#!/usr/bin/make -f
+# -*- makefile -*-
+# Uncomment this to turn on verbose mode.
+#export DH_VERBOSE=1
+
+%:
+	dh $@ --parallel
+
+override_dh_auto_configure:
+	dh_auto_configure -- -DNSSOMI_PACKAGING_MAINTAINER_MODE=TRUE
+
+override_dh_fixperms:
+	dh_fixperms
+	chmod 4711 debian/tmp/usr/sbin/dcmsuexec
+
+override_dh_auto_install:
+	dh_auto_install
+
+	# Add here commands to install the package into debian/tmp
+	mkdir -p debian/tmp
+	bash debian/install.sh
+
+override_dh_md5sums:
+	debian/dh_bsign
+	dh_md5sums
+
+
+#override_dh_installsystemd:
+#	dh_installsystemd --no-start --name=somid conf/systemd/somid.service
+#	dh_installsystemd --no-start --name=hl7routed conf/systemd/hl7routed.service
+#	dh_installsystemd --no-start --name=dcmipcd conf/systemd/dcmipcd.service
+#	dh_installsystemd --no-start --name=dcmhl7d conf/systemd/dcmhl7d.service
+#	dh_installsystemd --no-start --name=dcmworkd conf/systemd/dcmworkd.service
+#	dh_installsystemd --no-start --name=dcmauditd conf/systemd/dcmauditd.service
+#	dh_installsystemd --no-start --name=dcmadmind conf/systemd/dcmadmind.service
+#	dh_installsystemd --no-start --name=dcmstatd conf/systemd/dcmstatd.service
