@@ -16,7 +16,7 @@ MANUAL_GIT_REF ?= d8d2e95363d6773721e0f34ffb1303ff552338ca
 MANUAL_FILENAME = SOURCES/$(PACKAGE_PREFIX)somi-manual-$(MANUAL_GIT_REF).tar.gz
 
 SOMI_SRC_REPOSITORY = https://codeload.sourcecraft.tech/evgeny-sabelskiy/somi/tarball/refs/heads/$(SOMI_GIT_REF)
-SOMI_DOC_REPOSITORY = https://codeload.sourcecraft.tech/evgeny-sabelskiy/doc-somi/tarball/refs/heads/$(MANUAL_GIT_REF)
+SOMI_DOC_REPOSITORY = https://codeload.sourcecraft.tech/evgeny-sabelskiy/somi-doc/tarball/refs/heads/$(MANUAL_GIT_REF)
 REPO_SOURCE_TYPE = http
 
 ifeq ($(REPO_SOURCE_TYPE),http)
