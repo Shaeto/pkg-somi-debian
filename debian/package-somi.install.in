@@ -28,7 +28,6 @@ usr/bin/dumpdsi
 usr/bin/somi_gen_stats
 usr/bin/somi_gen_graph
 usr/bin/somi_cleanup
-usr/bin/somi_admin_restart_httpd
 usr/bin/somi_backup_config
 usr/bin/somi_request_support
 usr/bin/somid_status
@@ -36,7 +35,6 @@ usr/bin/somi_zip_study
 usr/bin/somi_iso_study
 usr/bin/somi_zip_logs
 usr/bin/somi_check_routes
-usr/bin/somi_watchdog
 usr/bin/somi_reportme
 usr/bin/somi_report_state
 usr/bin/hl7scu
@@ -44,13 +42,9 @@ usr/bin/somiipc
 usr/bin/somilua
 usr/bin/cdstudy
 usr/bin/somiscucheck
-usr/bin/somi_build_viewer
 usr/bin/somi-cli
 usr/bin/somi_find_dicom
 usr/bin/somiscu
-usr/bin/somi_update_creds
-usr/bin/somi_dcmpdf2img
-usr/bin/somi_ts2mpeg4
 usr/bin/somi_run_action
 usr/bin/somi_run_cond
 usr/bin/somiprop
@@ -78,23 +72,13 @@ lib/systemd/system/somistatd.service
 
 /etc/tmpfiles.d/*
 
-usr/share/${package_folder}/fhir.dic
 usr/share/${package_folder}/somi.dic
 usr/share/dcmtk/vendor.dic
-usr/share/${package_folder}/groups.dic
-usr/share/${package_folder}/dicom_wl.dic
-usr/share/${package_folder}/support/server.pub
-usr/share/${package_folder}/support/client.pub
-usr/share/${package_folder}/support/client
-usr/share/${package_folder}/support/client.crt
-usr/share/${package_folder}/tools/hl7/*
-usr/share/${package_folder}/tools/dicom/*
 usr/share/${package_folder}/tools/pki/*
 usr/share/${package_folder}/openapi/*
 usr/share/${package_folder}/schemas/*
 
-usr/share/doc/${package_folder}/ChangeLog
-usr/share/doc/${package_folder}/DicomConformance.doc
+usr/share/doc/${package_folder}/CHANGELOG.md
 
 # internationalization
 #usr/share/locale/*/*/${package_prefix}somi.mo
