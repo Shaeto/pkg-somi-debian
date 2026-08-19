@@ -40,7 +40,7 @@ usr/bin/somi_watchdog
 usr/bin/somi_reportme
 usr/bin/somi_report_state
 usr/bin/hl7scu
-usr/bin/dcmipc
+usr/bin/somiipc
 usr/bin/somilua
 usr/bin/cdstudy
 usr/bin/somiscucheck
@@ -56,11 +56,11 @@ usr/bin/somi_run_cond
 usr/bin/somiprop
 
 usr/sbin/somid
-usr/sbin/dcmipcd
-usr/sbin/dcmworkd
-usr/sbin/dcmauditd
-usr/sbin/dcmadmind
-usr/sbin/dcmstatd
+usr/sbin/somiipcd
+usr/sbin/somiworkd
+usr/sbin/somiauditd
+usr/sbin/somiadmind
+usr/sbin/somistatd
 usr/sbin/dcmsuexec
 usr/sbin/somi_daemon
 
@@ -70,11 +70,11 @@ usr/lib/*/perl5/*
 
 # systemd services
 lib/systemd/system/somid.service
-lib/systemd/system/dcmipcd.service
-lib/systemd/system/dcmworkd.service
-lib/systemd/system/dcmauditd.service
-lib/systemd/system/dcmadmind.service
-lib/systemd/system/dcmstatd.service
+lib/systemd/system/somiipcd.service
+lib/systemd/system/somiworkd.service
+lib/systemd/system/somiauditd.service
+lib/systemd/system/somiadmind.service
+lib/systemd/system/somistatd.service
 
 /etc/tmpfiles.d/*
 

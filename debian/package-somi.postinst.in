@@ -4,12 +4,12 @@ if   [ "configure" = "$1" ] && [ "." = ".$2" ]; then  shift ; set -- "1" "$@"
 elif [ "configure" = "$1" ] && [ "." != ".$2" ]; then shift ; set -- "2" "$@"
 fi
 
-deb-systemd-helper enable 'dcmworkd.service' >/dev/null || true
-deb-systemd-helper enable 'dcmauditd.service' >/dev/null || true
-deb-systemd-helper enable 'dcmadmind.service' >/dev/null || true
-deb-systemd-helper enable 'dcmstatd.service' >/dev/null || true
+deb-systemd-helper enable 'somiworkd.service' >/dev/null || true
+deb-systemd-helper enable 'somiauditd.service' >/dev/null || true
+deb-systemd-helper enable 'somiadmind.service' >/dev/null || true
+deb-systemd-helper enable 'somistatd.service' >/dev/null || true
 deb-systemd-helper enable 'somid.service' >/dev/null || true
-deb-systemd-helper enable 'dcmipcd.service' >/dev/null || true
+deb-systemd-helper enable 'somiipcd.service' >/dev/null || true
 
 if [ -d /var/${package_folder} ] ; then
     /bin/chown somi:somi /var/${package_folder} || true
@@ -74,9 +74,9 @@ if [ -f /var/lib/${package_folder}/upgrading ] ; then
   rm -f /var/lib/${package_folder}/upgrading 2>&1 || :
 fi
 
-deb-systemd-invoke restart 'dcmworkd.service' >/dev/null || true
-deb-systemd-invoke restart 'dcmauditd.service' >/dev/null || true
-deb-systemd-invoke restart 'dcmadmind.service' >/dev/null || true
-deb-systemd-invoke restart 'dcmstatd.service' >/dev/null || true
+deb-systemd-invoke restart 'somiworkd.service' >/dev/null || true
+deb-systemd-invoke restart 'somiauditd.service' >/dev/null || true
+deb-systemd-invoke restart 'somiadmind.service' >/dev/null || true
+deb-systemd-invoke restart 'somistatd.service' >/dev/null || true
 deb-systemd-invoke restart 'somid.service' >/dev/null || true
-deb-systemd-invoke restart 'dcmipcd.service' >/dev/null || true
+deb-systemd-invoke restart 'somiipcd.service' >/dev/null || true

@@ -28,19 +28,17 @@ mkdir -p $BUILD_ROOT/var/lib/${package_folder}/pki/tls/certs
 mkdir -p $BUILD_ROOT/var/lib/${package_folder}/pki/tls/private
 mkdir -p $BUILD_ROOT/var/lib/${package_folder}/pki/CA/certs
 mkdir -p $BUILD_ROOT/var/lib/${package_folder}/pki/CA/private
-# create dcm connect certificate
-mkdir -p $BUILD_ROOT/var/lib/${package_folder}/proxy
 /usr/bin/make DESTDIR=$BUILD_ROOT install
 #install -m 755 src/somid $BUILD_ROOT/{_prefix}/bin
 
 # systemd services
 mkdir -p $BUILD_ROOT/lib/systemd/system
 install -m644 conf/systemd/somid.service $BUILD_ROOT/lib/systemd/system/somid.service
-install -m644 conf/systemd/dcmipcd.service $BUILD_ROOT/lib/systemd/system/dcmipcd.service
-install -m644 conf/systemd/dcmworkd.service $BUILD_ROOT/lib/systemd/system/dcmworkd.service
-install -m644 conf/systemd/dcmauditd.service $BUILD_ROOT/lib/systemd/system/dcmauditd.service
-install -m644 conf/systemd/dcmadmind.service $BUILD_ROOT/lib/systemd/system/dcmadmind.service
-install -m644 conf/systemd/dcmstatd.service $BUILD_ROOT/lib/systemd/system/dcmstatd.service
+install -m644 conf/systemd/somiipcd.service $BUILD_ROOT/lib/systemd/system/somiipcd.service
+install -m644 conf/systemd/somiworkd.service $BUILD_ROOT/lib/systemd/system/somiworkd.service
+install -m644 conf/systemd/somiauditd.service $BUILD_ROOT/lib/systemd/system/somiauditd.service
+install -m644 conf/systemd/somiadmind.service $BUILD_ROOT/lib/systemd/system/somiadmind.service
+install -m644 conf/systemd/somistatd.service $BUILD_ROOT/lib/systemd/system/somistatd.service
 
 # add vendor specific dictionaries to dcmtk search path
 mkdir -p $BUILD_ROOT/usr/share/dcmtk

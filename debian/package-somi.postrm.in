@@ -7,12 +7,6 @@ if [ "remove" = "$1" ]; then
     # uninstall package(s)
     /usr/bin/id somi > /dev/null 2>&1
 
-    # temp fix to solve downgrade issues, 19.07.2012
-    #  if [ $? = 0 ]; then
-    #    /usr/sbin/userdel -fr somi > /dev/null 2>&1 || :
-    #    /usr/sbin/groupdel somi > /dev/null 2>&1 || :
-    #  fi
-
     # purge application cache folders
     if [ -d "/var/cache/${package_folder}" ] ; then
 	rm -rf "/var/cache/${package_folder}" || :

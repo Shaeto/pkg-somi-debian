@@ -5,18 +5,9 @@ fi
 
 if [ -d /run/systemd/system ]; then
     deb-systemd-invoke stop 'somid.service' >/dev/null || true
-    deb-systemd-invoke stop 'dcmipcd.service' >/dev/null || true
-    deb-systemd-invoke stop 'dcmworkd.service' >/dev/null || true
-    deb-systemd-invoke stop 'dcmauditd.service' >/dev/null || true
-    deb-systemd-invoke stop 'dcmadmind.service' >/dev/null || true
-    deb-systemd-invoke stop 'dcmstatd.service' >/dev/null || true
-
-    # remove obsolete service, 15-04-2025
-    # deb-systemd-invoke stop 'dcmweb20.service' >/dev/null || true
-    # deb-systemd-invoke stop 'hl7routed.service' >/dev/null || true
-    # deb-systemd-invoke stop 'dcmhl7d.service' >/dev/null || true
-
-    # deb-systemd-helper disable 'dcmweb20.service' >/dev/null || true
-    # deb-systemd-helper disable 'hl7routed.service' >/dev/null || true
-    # deb-systemd-helper disable 'dcmhl7d.service' >/dev/null || true
+    deb-systemd-invoke stop 'somiipcd.service' >/dev/null || true
+    deb-systemd-invoke stop 'somiworkd.service' >/dev/null || true
+    deb-systemd-invoke stop 'somiauditd.service' >/dev/null || true
+    deb-systemd-invoke stop 'somiadmind.service' >/dev/null || true
+    deb-systemd-invoke stop 'somistatd.service' >/dev/null || true
 fi
