@@ -32,7 +32,7 @@ build_deb:
     - curl --user "${CI_REGISTRY_USER}:${GITFLIC_TRANSPORT_TOKEN}" https://${REGISTRY_URL}/company/novoscript/package/-/deb/dists/${DISTRO}/public-key.asc -o /etc/apt/keyrings/novoscript.asc
     - echo "deb [signed-by=/etc/apt/keyrings/novoscript.asc] https://${REGISTRY_URL}/company/novoscript/package/-/deb ${DISTRO} main" | tee /etc/apt/sources.list.d/novoscript.list
     - apt-get update -y
-    - apt-get install -y dpkg-dev devscripts debhelper git sudo
+    - apt-get install -y dpkg-dev devscripts debhelper curl sudo
     - |
       # если был предоставлен приватный ключ для подписи
       if [ -n "${GPG_CODESIGN_KEY_BASE64}" ] ; then
