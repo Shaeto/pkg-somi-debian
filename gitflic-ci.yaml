@@ -63,7 +63,7 @@ build_deb:
 
   script:
     - echo "Начало сборки для ${DISTRO} (${ARCH})"
-    - make
+    - make deb
 
   after_script:
     # Очищаем ключи в целях безопасности
