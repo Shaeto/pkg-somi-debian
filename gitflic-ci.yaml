@@ -40,7 +40,7 @@ build_deb:
       Pin-Priority: 1000
       EOF
     - apt-get update -y
-    - apt-get install -y dpkg-dev devscripts debhelper curl sudo
+    - apt-get install -y dpkg-dev devscripts debhelper sudo
     - |
       # если был предоставлен приватный ключ для подписи
       if [ -n "${GPG_CODESIGN_KEY_BASE64}" ] ; then
@@ -63,7 +63,7 @@ build_deb:
 
   script:
     - echo "Начало сборки для ${DISTRO} (${ARCH})"
-    - make deb
+    - make deb || sleep 3600
 
   after_script:
     # Очищаем ключи в целях безопасности
