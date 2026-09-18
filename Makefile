@@ -8,16 +8,16 @@ endif
 ROOT_DIR := $(dir $(realpath $(lastword $(MAKEFILE_LIST))))
 
 # data for access and downloading the SOMI main package
-SOMI_GIT_REF ?= 185b9bb66a78c007aaf23c886c9025e22cebcc26
+SOMI_GIT_REF ?= 0fc77d3668569f4516e7679618010454f347e097
 SOMI_FILENAME = SOURCES/$(PACKAGE_PREFIX)somi-$(SOMI_GIT_REF).tar.gz
 
 # data for access and downloading the SOMI manual package
-MANUAL_GIT_REF ?= d8d2e95363d6773721e0f34ffb1303ff552338ca
+MANUAL_GIT_REF ?= 8e86cd4be98726ca3d46c75e9f04d7e5f0aad3f9
 MANUAL_FILENAME = SOURCES/$(PACKAGE_PREFIX)somi-manual-$(MANUAL_GIT_REF).tar.gz
 
-SOMI_SRC_REPOSITORY = https://codeload.sourcecraft.tech/evgeny-sabelskiy/somi/tarball/refs/heads/$(SOMI_GIT_REF)
-SOMI_DOC_REPOSITORY = https://codeload.sourcecraft.tech/evgeny-sabelskiy/somi-doc/tarball/refs/heads/$(MANUAL_GIT_REF)
-REPO_SOURCE_TYPE = http
+SOMI_SRC_REPOSITORY = https://gitflic.ru/project/novoscript/somi.git
+SOMI_DOC_REPOSITORY = https://gitflic.ru/project/novoscript/somi-doc.git
+REPO_SOURCE_TYPE = git
 
 ifeq ($(REPO_SOURCE_TYPE),http)
 $(info Download source from http git archive)
