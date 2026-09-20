@@ -49,6 +49,8 @@ Build-Depends: debhelper-compat (= 13),
 # documentation
                pandoc,
 # required for test units
+               libyaml-libyaml-perl,
+               libxml-libxml-perl,
                libgd-perl,
                libcgi-session-perl,
                libdatetime-timezone-perl,
