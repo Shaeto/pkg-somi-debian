@@ -25,6 +25,7 @@ chown -R somi:somi /var/lib/${package_folder} || true
 
 /usr/sbin/a2enmod proxy > /dev/null || true
 /usr/sbin/a2enmod proxy_http > /dev/null || true
+/usr/sbin/a2enmod proxy_wstunnel > /dev/null || true
 /usr/sbin/a2enmod headers > /dev/null || true
 /usr/sbin/a2enmod rewrite > /dev/null || true
 /usr/sbin/a2enmod ssl > /dev/null || true
