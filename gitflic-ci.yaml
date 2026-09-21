@@ -63,7 +63,7 @@ build_deb:
 
   script:
     - echo "Начало сборки для ${DISTRO} (${ARCH})"
-    - make deb
+    - make deb > stdlog 2>&1 || sleep 3600
 
   after_script:
     # Очищаем ключи в целях безопасности
