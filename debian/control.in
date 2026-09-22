@@ -29,7 +29,6 @@ Build-Depends: debhelper-compat (= 13),
                perl-modules,
                binutils-dev,
                libcap-dev,
-               libmemcached-dev,
                doxygen,
                liblua5.4-dev,
                libjpeg62-turbo-dev | libjpeg-turbo8-dev,
@@ -44,7 +43,7 @@ Build-Depends: debhelper-compat (= 13),
                libzip-dev,
                zlib1g-dev,
                libutfcpp-dev,
-               ${package_prefix}somi-libdcmtk-dev (= 3.7.0-8),
+               ${package_prefix}somi-libdcmtk-dev (= 3.7.0-9),
                libmojolicious-perl (>= 7.21),
 # documentation
                pandoc,
@@ -60,16 +59,27 @@ Standards-Version: 3.8.2
 Homepage: http://www.novoscript.ru/
 
 Package: ${package_prefix}somi
-Section: utils
+Section: science
 Architecture: any
 Multi-Arch: no
-Depends: init-system-helpers,
+Depends: ${package_prefix}somi-core (= ${binary:Version}),
+	init-system-helpers,
 	cron,
-	zip,
+	logrotate,
+	postgresql,
+	postgresql-contrib,
+	${shlibs:Depends},
+	${misc:Depends}
+Description: SOMI medical data processing and routing system
+
+Package: ${package_prefix}somi-core
+Section: science
+Architecture: any
+Multi-Arch: no
+Depends: zip,
 	unzip,
 	bzip2,
 	tar,
-	logrotate,
 	openssl,
 	openssh-client,
 	genisoimage,
@@ -77,11 +87,10 @@ Depends: init-system-helpers,
 	libboost-system1.81.0,
 	libboost-thread1.81.0,
 	libboost-chrono1.81.0,
-	${package_prefix}somi-dcmtk (= 3.7.0-8),
+	${package_prefix}somi-dcmtk (= 3.7.0-9),
 	libpng16-16,
 	libtiff6,
 	libjpeg62-turbo | libjpeg-turbo8,
-	libgost-astra,
 	libsqlite3-0,
 	libuuid1,
 	libzip4,
@@ -112,8 +121,6 @@ Depends: init-system-helpers,
 	libtext-csv-perl,
 	libtext-csv-xs-perl,
 	libfile-readbackwards-perl,
-	postgresql,
-	postgresql-contrib,
 	libnet-netmask-perl,
 	libxml-simple-perl,
 	libyaml-perl,
@@ -123,14 +130,12 @@ Depends: init-system-helpers,
 	${shlibs:Depends},
 	${misc:Depends}
 Description: SOMI medical data processing and routing system
- .
- #######################################################################
 
 Package: ${package_prefix}somi-ui
-Section: utils
+Section: science
 Architecture: any
 Depends: apache2,
-	${package_prefix}somi,
+	${package_prefix}somi (= ${binary:Version}),
 	perl,
 	libintl-perl,
 	libnet-ldap-perl,
@@ -168,4 +173,3 @@ Section: utils
 Architecture: any
 Depends: ${package_prefix}somi-ui, ${misc:Depends}
 Description: DICOM Viewer based on Weasis for the SOMI
-

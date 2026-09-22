@@ -1,0 +1,19 @@
+# somi apps
+usr/bin/crt2xml
+usr/bin/img2dcmi
+usr/bin/checkdsi
+usr/bin/dcm2dsi
+usr/bin/dumpdsi
+usr/bin/hl7scu
+usr/bin/somilua
+usr/bin/somiscucheck
+usr/bin/somiscu
+usr/bin/somi_run_action
+usr/bin/somi_run_cond
+
+# perl libs
+usr/share/perl5/*
+usr/lib/*/perl5/*
+
+usr/share/${package_folder}/somi.dic
+usr/share/dcmtk/vendor.dic

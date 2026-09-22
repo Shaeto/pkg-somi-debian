@@ -20,11 +20,6 @@ var/lib/${package_folder}/conf/hl7templates/*
 var/lib/${package_folder}/conf/templates/*
 
 # somi apps
-usr/bin/crt2xml
-usr/bin/img2dcmi
-usr/bin/checkdsi
-usr/bin/dcm2dsi
-usr/bin/dumpdsi
 usr/bin/somi_gen_stats
 usr/bin/somi_gen_graph
 usr/bin/somi_cleanup
@@ -37,16 +32,10 @@ usr/bin/somi_zip_logs
 usr/bin/somi_check_routes
 usr/bin/somi_reportme
 usr/bin/somi_report_state
-usr/bin/hl7scu
 usr/bin/somiipc
-usr/bin/somilua
 usr/bin/cdstudy
-usr/bin/somiscucheck
 usr/bin/somi-cli
 usr/bin/somi_find_dicom
-usr/bin/somiscu
-usr/bin/somi_run_action
-usr/bin/somi_run_cond
 usr/bin/somiprop
 
 usr/sbin/somid
@@ -58,10 +47,6 @@ usr/sbin/somistatd
 usr/sbin/dcmsuexec
 usr/sbin/somi_daemon
 
-# perl libs
-usr/share/perl5/*
-usr/lib/*/perl5/*
-
 # systemd services
 lib/systemd/system/somid.service
 lib/systemd/system/somiipcd.service
@@ -72,8 +57,6 @@ lib/systemd/system/somistatd.service
 
 /etc/tmpfiles.d/*
 
-usr/share/${package_folder}/somi.dic
-usr/share/dcmtk/vendor.dic
 usr/share/${package_folder}/tools/pki/*
 usr/share/${package_folder}/openapi/*
 usr/share/${package_folder}/schemas/*
