@@ -35,7 +35,6 @@ usr/bin/somi_report_state
 usr/bin/somiipc
 usr/bin/cdstudy
 usr/bin/somi-cli
-usr/bin/somi_find_dicom
 usr/bin/somiprop
 
 usr/sbin/somid

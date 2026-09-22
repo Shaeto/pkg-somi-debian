@@ -8,6 +8,7 @@ usr/bin/hl7scu
 usr/bin/somilua
 usr/bin/somiscucheck
 usr/bin/somiscu
+usr/bin/somi_find_dicom
 usr/bin/somi_run_action
 usr/bin/somi_run_cond
 
