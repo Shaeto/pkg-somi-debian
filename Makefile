@@ -94,14 +94,15 @@ prepare: control-stamp
 	    -e "s/\$${package_prefix}/$(PACKAGE_PREFIX)/g" \
 	    $$f.in > $$f ; rm -f $$f.in ; done
 	ln -s ../../$(FILENAME) build/deb/$(PACKAGE_PREFIX)somi_$$(dpkg-parsechangelog -l build/deb/somi/debian/changelog -S version | sed -e "s/\-[0-9]\+//").orig.tar.gz
-	@$(eval DYNAMIC_BUILD_DEPS := $(shell bash ./build/deb/somi/debian/$(PACKAGE_PREFIX)somi-build.customdeps))
-	@$(eval DYNAMIC_CORE_DEPS := $(shell bash ./build/deb/somi/debian/$(PACKAGE_PREFIX)somi-core.customdeps))
-	@if [ -z "$(DYNAMIC_BUILD_DEPS)" -o -z "$(DYNAMIC_CORE_DEPS)" ]; then \
-	    echo "Error: Dynamic dependencies scripts failed!"; \
-	    exit 1; \
-	fi
-	@echo "Fetched from customdeps: $(DYNAMIC_BUILD_DEPS) : $(DYNAMIC_CORE_DEPS)"
-	sed -i -e "s|@DYNAMIC_BUILD_DEPS@|$(DYNAMIC_BUILD_DEPS)|g" -e "s|@DYNAMIC_CORE_DEPS@|$(DYNAMIC_CORE_DEPS)|g" build/deb/somi/debian/control
+	@echo "Build dynamic dependencies..."
+	DYNAMIC_BUILD_DEPS=$$(bash build/deb/somi/debian/$(PACKAGE_PREFIX)somi-build.customdeps); \
+	    DYNAMIC_CORE_DEPS=$$(bash build/deb/somi/debian/$(PACKAGE_PREFIX)somi-core.customdeps); \
+	    if [ -z "$$DYNAMIC_BUILD_DEPS" -o -z "$$DYNAMIC_CORE_DEPS" ]; then \
+		echo "Error: Dynamic dependencies scripts failed!"; \
+		exit 1; \
+	    fi; \
+	    echo "Fetched from customdeps: $$DYNAMIC_BUILD_DEPS : $$DYNAMIC_CORE_DEPS"; \
+	    sed -i -e "s|@DYNAMIC_BUILD_DEPS@|$$DYNAMIC_BUILD_DEPS|g" -e "s|@DYNAMIC_CORE_DEPS@|$$DYNAMIC_CORE_DEPS|g" build/deb/somi/debian/control
 	cd build/deb/somi ; tar -xzf ../../../$(SOMI_FILENAME) --strip-components=1
 	cd build/deb/somi/doc/manual ; tar -xzf ../../../../../$(MANUAL_FILENAME) --strip-components=1
 
