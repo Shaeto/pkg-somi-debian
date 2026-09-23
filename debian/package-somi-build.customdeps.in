@@ -1,0 +1,34 @@
+#!/bin/bash
+# Вычисление динамического списка зависимостей для Build-Depends в зависимости от OS
+
+set -e
+
+if [ -f /etc/os-release ]; then
+    . /etc/os-release
+else
+    echo "Error: /etc/os-release not found!" >&2
+    exit 1
+fi
+
+OS_KEY=$(echo "${ID}_${VERSION_CODENAME}" | tr 'A-Z' 'a-z')
+
+case "$OS_KEY" in
+    "astra_1.8_x86-64")
+        DEPS="libboost-system1.81-dev,libboost-thread1.81-dev,libboost-chrono1.81-dev,"
+        ;;
+    "debian_bookworm")
+        DEPS="libboost-system1.81-dev,libboost-thread1.81-dev,libboost-chrono1.81-dev,"
+        ;;
+    "debian_trixie")
+        DEPS="libboost-system1.85-dev,libboost-thread1.85-dev,libboost-chrono1.85-dev,"
+        ;;
+    "ubuntu_noble")
+        DEPS="libboost-system-dev,libboost-thread-dev,libboost-chrono-dev,"
+        ;;
+    *)
+        # Дефолтный вариант (fallback)
+        DEPS="libboost-system-dev,libboost-thread-dev,libboost-chrono-dev,"
+        ;;
+esac
+
+echo "$DEPS"

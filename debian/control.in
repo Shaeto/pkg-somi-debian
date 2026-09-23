@@ -8,6 +8,7 @@ Build-Depends: debhelper-compat (= 13),
                gpg,
                cmake,
                pandoc,
+               @DYNAMIC_BUILD_DEPS@
                antlr4 (>= 4.9.2),
                libantlr4-runtime-dev (>= 4.9),
                libperl-dev,
@@ -15,9 +16,6 @@ Build-Depends: debhelper-compat (= 13),
                libiberty-dev,
                gettext,
                coreutils,
-               libboost-system1.81-dev,
-               libboost-thread1.81-dev,
-               libboost-chrono1.81-dev,
                ${package_prefix}somi-libpqxx-dev (>= 7.10),
                libmsgpack-cxx-dev (>= 6.1.0),
                libsqlite3-dev,
@@ -84,9 +82,7 @@ Depends: zip,
 	openssh-client,
 	genisoimage,
 	libbinutils,
-	libboost-system1.81.0,
-	libboost-thread1.81.0,
-	libboost-chrono1.81.0,
+        @DYNAMIC_CORE_DEPS@
 	${package_prefix}somi-dcmtk (= 3.7.0-9),
 	libpng16-16,
 	libtiff6,
@@ -129,7 +125,7 @@ Depends: zip,
 	libpdf-api2-perl,
 	${shlibs:Depends},
 	${misc:Depends}
-Description: SOMI medical data processing and routing system
+Description: Shared libraries and utilities for SOMI
 
 Package: ${package_prefix}somi-ui
 Section: science
