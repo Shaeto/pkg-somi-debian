@@ -14,20 +14,20 @@ OS_KEY=$(echo "${ID}_${VERSION_CODENAME}" | tr 'A-Z' 'a-z')
 
 case "$OS_KEY" in
     "astra_1.8_x86-64")
-        DEPS="libboost-system1.81-dev,libboost-thread1.81-dev,libboost-chrono1.81-dev,"
+        DEPS="libboost-thread1.81-dev,libboost-chrono1.81-dev,libpqxx-dev (>= 7.10),"
         ;;
     "debian_bookworm")
-        DEPS="libboost-system1.81-dev,libboost-thread1.81-dev,libboost-chrono1.81-dev,"
+        DEPS="libboost-thread1.81-dev,libboost-chrono1.81-dev,libpqxx-dev (>= 7.10),"
         ;;
     "debian_trixie")
-        DEPS="libboost-system1.85-dev,libboost-thread1.85-dev,libboost-chrono1.85-dev,"
+        DEPS="libboost-thread1.85-dev,libboost-chrono1.85-dev,libpqxx-dev (>= 7.10),"
         ;;
     "ubuntu_noble")
-        DEPS="libboost-system-dev,libboost-thread-dev,libboost-chrono-dev,"
+        DEPS="libboost-thread1.90-dev,libboost-chrono1.90-dev,libpqxx-dev,"
         ;;
     *)
         # Дефолтный вариант (fallback)
-        DEPS="libboost-system-dev,libboost-thread-dev,libboost-chrono-dev,"
+        DEPS="libboost-thread-dev,libboost-chrono-dev,libpqxx-dev,"
         ;;
 esac
 

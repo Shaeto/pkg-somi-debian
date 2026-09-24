@@ -14,20 +14,20 @@ OS_KEY=$(echo "${ID}_${VERSION_CODENAME}" | tr 'A-Z' 'a-z')
 
 case "$OS_KEY" in
     "astra_1.8_x86-64")
-        DEPS="libboost-system1.81.0,libboost-thread1.81.0,libboost-chrono1.81.0,libyaml-cpp0.7,"
+        DEPS="libboost-system1.81.0,libboost-thread1.81.0,libboost-chrono1.81.0,libyaml-cpp0.7,libpqxx-7.10,"
         ;;
     "debian_bookworm")
-        DEPS="libboost-system1.81.0,libboost-thread1.81.0,libboost-chrono1.81.0,libyaml-cpp0.7,"
+        DEPS="libboost-system1.81.0,libboost-thread1.81.0,libboost-chrono1.81.0,libyaml-cpp0.7,libpqxx-7.10,"
         ;;
     "debian_trixie")
-        DEPS="libboost-system1.85.0,libboost-thread1.85.0,libboost-chrono1.85.0,libyaml-cpp0.8,"
+        DEPS="libboost-system1.85.0,libboost-thread1.85.0,libboost-chrono1.85.0,libyaml-cpp0.8,libpqxx-7.10,"
         ;;
     "ubuntu_noble")
-        DEPS="libboost-system1.83.0,libboost-thread1.83.0,libboost-chrono1.83.0,libyaml-cpp0.8,"
+        DEPS="libboost-system1.90.0,libboost-thread1.90.0,libboost-chrono1.90.0,libyaml-cpp0.8,libpqxx-7.10,"
         ;;
     *)
         # Дефолтный вариант (fallback)
-        DEPS="libboost-system1.85.0,libboost-thread1.85.0,libboost-chrono1.85.0,libyaml-cpp0.8,"
+        DEPS="libboost-system1.85.0,libboost-thread1.85.0,libboost-chrono1.85.0,libyaml-cpp0.8,libpqxx-7.10,"
         ;;
 esac
 
