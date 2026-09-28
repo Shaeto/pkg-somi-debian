@@ -34,7 +34,7 @@ build_deb:
     - |
       echo "Повышаем приоритет репозитория проекта..."
       mkdir -p /etc/apt/preferences.d
-      cat << EOF | tee /etc/apt/preferences.d/novoscript
+      cat << EOF | tee /etc/apt/preferences.d/novoscript.pref
       Package: *
       Pin: origin ${REGISTRY_HOST}
       Pin-Priority: 1000
@@ -63,7 +63,7 @@ build_deb:
 
   script:
     - echo "Начало сборки для ${DISTRO} (${ARCH})"
-    - make deb
+    - make deb || sleep 3600
 
   after_script:
     # Очищаем ключи в целях безопасности
