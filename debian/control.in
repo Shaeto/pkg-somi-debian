@@ -166,3 +166,9 @@ Section: utils
 Architecture: any
 Depends: ${package_prefix}somi-ui, ${misc:Depends}
 Description: DICOM Viewer based on Weasis for the SOMI
+
+Package: ${package_prefix}somi-test
+Section: utils
+Architecture: any
+Depends: ${package_prefix}somi-core, ${misc:Depends}
+Description: Testing tools for SOMI
