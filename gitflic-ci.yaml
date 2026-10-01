@@ -22,9 +22,9 @@ build_deb:
       - DISTRO: "alse1.8"
         ARCH: "amd64"
         BUILD_IMAGE: "registry.astralinux.ru/library/astra/ubi18:latest"
-      - DISTRO: "trixie"
-        ARCH: "amd64"
-        BUILD_IMAGE: "docker.io/library/debian:13-slim"
+#      - DISTRO: "trixie"
+#        ARCH: "amd64"
+#        BUILD_IMAGE: "docker.io/library/debian:13-slim"
 
   rules:
     - if: '$CHOSEN_DISTRO == null || $CHOSEN_DISTRO == ""'
@@ -70,7 +70,7 @@ build_deb:
 
   script:
     - echo "Начало сборки для ${DISTRO} (${ARCH})"
-    - make deb || sleep 3600
+    - make deb
 
   after_script:
     # Очищаем ключи в целях безопасности
@@ -108,9 +108,9 @@ upload_to_company:
           - DISTRO: "alse1.8"
             ARCH: "amd64"
             BUILD_IMAGE: "registry.astralinux.ru/library/astra/ubi18:latest"
-          - DISTRO: "trixie"
-            ARCH: "amd64"
-            BUILD_IMAGE: "docker.io/library/debian:13-slim"
+#          - DISTRO: "trixie"
+#            ARCH: "amd64"
+#            BUILD_IMAGE: "docker.io/library/debian:13-slim"
   script:
     - |
       TARGET_DIR="build/deb"
