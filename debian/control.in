@@ -83,7 +83,6 @@ Depends: zip,
 	genisoimage,
 	libbinutils,
         @DYNAMIC_CORE_DEPS@
-	${package_prefix}somi-dcmtk (= 3.7.0-9),
 	${package_prefix}somi-libpqxx-7.10,
 	libpng16-16,
 	libtiff6,
