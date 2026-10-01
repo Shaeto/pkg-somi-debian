@@ -97,6 +97,10 @@ upload_to_company:
       - DISTRO: "alse1.8"
         ARCH: "amd64"
 
+  rules:
+    - if: '$CHOSEN_DISTRO == null || $CHOSEN_DISTRO == ""'
+    - if: '$CHOSEN_DISTRO == $DISTRO'
+
   needs:
     - job: build_deb
       parallel:
@@ -104,6 +108,9 @@ upload_to_company:
           - DISTRO: "alse1.8"
             ARCH: "amd64"
             BUILD_IMAGE: "registry.astralinux.ru/library/astra/ubi18:latest"
+          - DISTRO: "trixie"
+            ARCH: "amd64"
+            BUILD_IMAGE: "docker.io/library/debian:13-slim"
   script:
     - |
       TARGET_DIR="build/deb"
