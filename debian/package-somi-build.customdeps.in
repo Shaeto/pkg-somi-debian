@@ -20,7 +20,7 @@ case "$OS_KEY" in
         DEPS="libboost-thread1.81-dev,libboost-chrono1.81-dev,"
         ;;
     "debian_trixie")
-        DEPS="libboost-thread1.85-dev,libboost-chrono1.85-dev,"
+        DEPS="libboost-thread1.83-dev,libboost-chrono1.83-dev,"
         ;;
     "ubuntu_noble")
         DEPS="libboost-thread1.83-dev,libboost-chrono1.83-dev,"
