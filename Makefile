@@ -8,7 +8,7 @@ endif
 ROOT_DIR := $(dir $(realpath $(lastword $(MAKEFILE_LIST))))
 
 # data for access and downloading the SOMI main package
-SOMI_GIT_REF ?= 4a44a6bfae056c93286ac2bb8089460de68ec71c
+SOMI_GIT_REF ?= f01c232e9eff3347eb337a980f8597d126f89f7b
 SOMI_FILENAME = SOURCES/$(PACKAGE_PREFIX)somi-$(SOMI_GIT_REF).tar.gz
 
 # data for access and downloading the SOMI manual package
