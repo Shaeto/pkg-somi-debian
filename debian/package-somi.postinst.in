@@ -1,5 +1,24 @@
 #!/bin/bash
 
+# Функция для определения контейнеризации
+is_container() {
+    if command -v systemd-detect-virt >/dev/null 2>&1; then
+        if systemd-detect-virt -c >/dev/null 2>&1; then
+            return 0
+        fi
+    fi
+
+    if [ -f /proc/1/cgroup ] && grep -qE 'docker|kubepods|containerd|lxc' /proc/1/cgroup; then
+        return 0
+    fi
+
+    if [ -f /.dockerenv ]; then
+        return 0
+    fi
+
+    return 1
+}
+
 if   [ "configure" = "$1" ] && [ "." = ".$2" ]; then  shift ; set -- "1" "$@"
 elif [ "configure" = "$1" ] && [ "." != ".$2" ]; then shift ; set -- "2" "$@"
 fi
@@ -50,7 +69,29 @@ if [ -d /var/run/${package_folder} ] ; then
     /bin/chown -R somi:somi /var/run/${package_folder} || true
 fi
 
-/usr/share/${package_folder}/database/schema.install >> /var/log/${package_folder}/schema.install.log 2>&1 || :
+# следующие шаги мы не делаем если работаем в контейнере
+if ! is_container; then
+  # инициализируем или обновляем БД
+  /usr/share/${package_folder}/database/schema.install >> /var/log/${package_folder}/schema.install.log 2>&1 || :
+
+  # запускаем скрипты-патчи
+  if [ -d /usr/share/${package_folder}/patches/core ]; then
+  ( mkdir -p  /var/run/${package_folder}/patches
+    cd /usr/share/${package_folder}/patches/core
+    for i in *.post ; do
+      ./$i > "/var/run/${package_folder}/patches/core_${i}.log" 2>&1 || :
+    done
+  )
+  fi
+
+  # запускаем сервисы
+  deb-systemd-invoke restart 'somiworkd.service' >/dev/null || true
+  deb-systemd-invoke restart 'somiauditd.service' >/dev/null || true
+  deb-systemd-invoke restart 'somiadmind.service' >/dev/null || true
+  deb-systemd-invoke restart 'somistatd.service' >/dev/null || true
+  deb-systemd-invoke restart 'somid.service' >/dev/null || true
+  deb-systemd-invoke restart 'somiipcd.service' >/dev/null || true
+fi
 
 echo "0,15,30,45 * * * * /usr/bin/somi_gen_stats > /dev/null 2>&1" > /tmp/somi_crontab
 echo "0,15,30,45 * * * * /usr/bin/somi_gen_log_stats > /dev/null 2>&1" >> /tmp/somi_crontab
@@ -60,23 +101,7 @@ echo "*/5 * * * * /usr/bin/somi_gen_graph > /dev/null 2>&1" >> /tmp/somi_crontab
 /usr/bin/crontab -u somi /tmp/somi_crontab || :
 rm -f /tmp/somi_crontab || :
 
-# run custom post install scripts
-if [ -d /usr/share/${package_folder}/patches/core ]; then
-( mkdir -p  /var/run/${package_folder}/patches
-  cd /usr/share/${package_folder}/patches/core
-  for i in *.post ; do
-    ./$i > "/var/run/${package_folder}/patches/core_${i}.log" 2>&1 || :
-  done
-)
-fi
-
+# удаляем флаг проведения обновления
 if [ -f /var/lib/${package_folder}/upgrading ] ; then
   rm -f /var/lib/${package_folder}/upgrading 2>&1 || :
 fi
-
-deb-systemd-invoke restart 'somiworkd.service' >/dev/null || true
-deb-systemd-invoke restart 'somiauditd.service' >/dev/null || true
-deb-systemd-invoke restart 'somiadmind.service' >/dev/null || true
-deb-systemd-invoke restart 'somistatd.service' >/dev/null || true
-deb-systemd-invoke restart 'somid.service' >/dev/null || true
-deb-systemd-invoke restart 'somiipcd.service' >/dev/null || true

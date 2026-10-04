@@ -1,3 +1,11 @@
+${package_prefix}somi (4.5.0-48) unstable; urgency=low
+
+  * dependency on the PostgreSQL packages changed to recommended
+  * added check for containerized environment
+  * release 4.5.0-48
+
+ -- Evgeny Sabelskiy <evgeny.sabelskiy@yandex.ru>  Sun, 04 Oct 2026 12:19:00 +0300
+
 ${package_prefix}somi (4.5.0-47) unstable; urgency=low
 
   * release 4.5.0-47
