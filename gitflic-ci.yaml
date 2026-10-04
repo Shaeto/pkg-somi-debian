@@ -36,7 +36,7 @@ build_deb:
     - apt-get update -y && apt-get install -y curl git gpg ca-certificates
     - mkdir -p /etc/apt/keyrings
     - mkdir -p /etc/apt/sources.list.d
-    - curl --user "${CI_REGISTRY_USER}:${GITFLIC_TRANSPORT_TOKEN}" https://${REGISTRY_HOST}/company/novoscript/package/-/deb/dists/${DISTRO}/public-key.asc -o /etc/apt/keyrings/novoscript.asc
+    - curl -L --user "${CI_REGISTRY_USER}:${GITFLIC_TRANSPORT_TOKEN}" https://${REGISTRY_HOST}/company/novoscript/package/-/deb/dists/${DISTRO}/public-key.asc -o /etc/apt/keyrings/novoscript.asc
     - echo "deb [signed-by=/etc/apt/keyrings/novoscript.asc] https://${REGISTRY_HOST}/company/novoscript/package/-/deb ${DISTRO} main" | tee /etc/apt/sources.list.d/novoscript.list
     - |
       echo "Повышаем приоритет репозитория проекта..."
