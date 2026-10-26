@@ -1,3 +1,9 @@
+${package_prefix}somi (4.5.0-49) unstable; urgency=low
+
+  * release 4.5.0-49
+
+ -- Evgeny Sabelskiy <evgeny.sabelskiy@yandex.ru>  Mon, 26 Oct 2026 20:56:00 +0300
+
 ${package_prefix}somi (4.5.0-48) unstable; urgency=low
 
   * dependency on the PostgreSQL packages changed to recommended
