@@ -16,11 +16,6 @@ if [ -d /usr/share/${package_folder}/patches/ui ]; then
 )
 fi
 
-# prune all active web sessions
-rm -rf /run/${package_folder}/session/* || :
-mkdir -p /run/${package_folder}/session/php || :
-chown somi:somi /run/${package_folder}/session/php || :
-
 chown -R somi:somi /var/lib/${package_folder} || true
 
 /usr/sbin/a2enmod proxy > /dev/null || true
@@ -29,8 +24,6 @@ chown -R somi:somi /var/lib/${package_folder} || true
 /usr/sbin/a2enmod headers > /dev/null || true
 /usr/sbin/a2enmod rewrite > /dev/null || true
 /usr/sbin/a2enmod ssl > /dev/null || true
-/usr/sbin/a2enmod perl > /dev/null || true
-/usr/sbin/a2enmod cgi > /dev/null || true
 /usr/sbin/a2ensite ${package_prefix}somi > /dev/null || true
 
 deb-systemd-invoke restart 'apache2.service' >/dev/null || true
