@@ -78,12 +78,7 @@ else
 exit 1
 endif
 
-# --- Определение дистрибутива из /etc/os-release ---
-OS_ID := $(shell . /etc/os-release && echo $$ID)
-OS_VERSION := $(shell . /etc/os-release && v=$${VERSION_ID:-$$VERSION_CODENAME} && echo $${v%%_*})
-OS_CODENAME := $(shell . /etc/os-release && echo $$VERSION_CODENAME)
-
-DIST_SUFFIX ?= ~$(OS_ID)$(OS_VERSION)
+DIST_SUFFIX ?=
 DIST_NAME ?= unstable
 
 BUILD_NPROC ?= $(shell nproc)
@@ -112,9 +107,11 @@ prepare: control-stamp
 	cd $(BUILD_DIR) ; tar --no-same-owner -xzf ../../../$(SOMI_FILENAME) --strip-components=1
 	cd $(BUILD_DIR)/doc/manual ; tar --no-same-owner -xzf ../../../../../$(MANUAL_FILENAME) --strip-components=1
 	# Модификация версии в копии debian/changelog
-	cd $(BUILD_DIR) && \
-	    BASE_VER=$$(dpkg-parsechangelog -S Version) && \
-	    sed -i "1s/($${BASE_VER}) [^;]*/($${BASE_VER}$(DIST_SUFFIX)) $(DIST_NAME)/" debian/changelog
+	if [ -n "$(DIST_SUFFIX)" ]; then \
+	    cd $(BUILD_DIR) && \
+	        BASE_VER=$$(dpkg-parsechangelog -S Version) && \
+	        sed -i "1s/($${BASE_VER}) [^;]*/($${BASE_VER}~$(DIST_SUFFIX)) $(DIST_NAME)/" debian/changelog; \
+	fi
 
 deb: sources prepare
 	@if [ -n "$$DH_BSIGN_KEYID" ]; then apt-get install --no-install-recommends -y bsign ; fi
