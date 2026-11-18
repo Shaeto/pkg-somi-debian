@@ -1,14 +1,36 @@
-#!/bin/bash
-if   [ "remove" = "$1" ]; then  shift ; set -- "0" "$@"
-elif [ "upgrade" = "$1" ]; then shift ; set -- "1" "$@"
-fi
+#!/bin/sh
+set -e
 
-if [ "remove" = "$1" ]; then
-    # uninstall package(s)
-    /usr/bin/id somi > /dev/null 2>&1
+SERVICES="somid.service somiworkd.service somiauditd.service somiadmind.service somistatd.service somiipcd.service"
 
-    # purge application cache folders
-    if [ -d "/var/cache/${package_folder}" ] ; then
-	rm -rf "/var/cache/${package_folder}" || :
-    fi
-fi
+case "$1" in
+    remove)
+        for srv in $SERVICES; do
+          deb-systemd-helper mask "$srv" >/dev/null || true
+        done
+        ;;
+
+    purge)
+        for srv in $SERVICES; do
+          deb-systemd-helper purge "$srv" >/dev/null || true
+          deb-systemd-helper unmask "$srv" >/dev/null || true
+        done
+        rm -f "/etc/${package_folder}/session.secret"
+        # purge application cache folders
+        if [ -d "/var/cache/${package_folder}" ] ; then
+          rm -rf "/var/cache/${package_folder}" || :
+        fi
+        ;;
+
+    upgrade|failed-upgrade|abort-install|abort-upgrade|disappear)
+        ;;
+
+    *)
+        echo "postrm called with unknown argument \`$1'" >&2
+        exit 1
+        ;;
+esac
+
+#DEBHELPER#
+
+exit 0

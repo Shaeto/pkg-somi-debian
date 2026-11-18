@@ -1,13 +1,24 @@
-#!/bin/bash
-if   [ "remove" = "$1" ]; then  shift ; set -- "1" "$@"
-elif [ "upgrade" = "$1" ]; then shift ; set -- "2" "$@"
-fi
+#!/bin/sh
+set -e
 
-if [ -d /run/systemd/system ]; then
-    deb-systemd-invoke stop 'somid.service' >/dev/null || true
-    deb-systemd-invoke stop 'somiipcd.service' >/dev/null || true
-    deb-systemd-invoke stop 'somiworkd.service' >/dev/null || true
-    deb-systemd-invoke stop 'somiauditd.service' >/dev/null || true
-    deb-systemd-invoke stop 'somiadmind.service' >/dev/null || true
-    deb-systemd-invoke stop 'somistatd.service' >/dev/null || true
-fi
+SERVICES="somid.service somiworkd.service somiauditd.service somiadmind.service somistatd.service somiipcd.service"
+
+case "$1" in
+    remove|deconfigure)
+        for srv in $SERVICES; do
+          deb-systemd-invoke stop "$srv" >/dev/null || true
+        done
+        ;;
+
+    upgrade|failed-upgrade)
+        ;;
+
+    *)
+        echo "prerm called with unknown argument \`$1'" >&2
+        exit 1
+        ;;
+esac
+
+#DEBHELPER#
+
+exit 0

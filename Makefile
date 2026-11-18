@@ -8,7 +8,7 @@ endif
 ROOT_DIR := $(dir $(realpath $(lastword $(MAKEFILE_LIST))))
 
 # data for access and downloading the SOMI main package
-SOMI_GIT_REF ?= 97cf8228998d93d8ff2bfc68ca4a37e3bbb3281f
+SOMI_GIT_REF ?= 42828d85ee7a2d0d560c26c8136e7962a9fdd0cb
 SOMI_FILENAME = SOURCES/$(PACKAGE_PREFIX)somi-$(SOMI_GIT_REF).tar.gz
 
 # data for access and downloading the SOMI manual package
@@ -78,6 +78,21 @@ else
 exit 1
 endif
 
+# --- Определение дистрибутива из /etc/os-release ---
+OS_ID := $(shell . /etc/os-release && echo $$ID)
+OS_VERSION := $(shell . /etc/os-release && v=$${VERSION_ID:-$$VERSION_CODENAME} && echo $${v%%_*})
+OS_CODENAME := $(shell . /etc/os-release && echo $$VERSION_CODENAME)
+
+DIST_SUFFIX ?= ~$(OS_ID)$(OS_VERSION)
+DIST_NAME ?= unstable
+
+BUILD_NPROC ?= $(shell nproc)
+BUILD_DIR = build/deb/somi
+
+ifeq ($(strip $(DEB_BUILD_PROFILES)),)
+    export DEB_BUILD_PROFILES = pkg.somi.bookworm
+endif
+
 sources: $(SOMI_FILENAME) $(MANUAL_FILENAME)
 
 control-stamp: debian/control.in debian/rules.in
@@ -85,32 +100,27 @@ control-stamp: debian/control.in debian/rules.in
 
 prepare: control-stamp
 	if [ -e build ] ; then rm -rf build ; fi
-	mkdir -p build/deb/somi
-	cp -af debian build/deb/somi
-	cd build/deb/somi/debian ; for f in $$(ls -1 package-*.in); do mv -f $$f $$(echo $$f | sed -e "s/^package-/$(PACKAGE_PREFIX)/g") ; done
-	cd build/deb/somi/debian ; for f in $$(ls -1 *.in | sed -e "s/\.in$$//"); do sed \
+	mkdir -p $(BUILD_DIR)
+	cp -af debian $(BUILD_DIR)
+	cd $(BUILD_DIR)/debian ; for f in $$(ls -1 package-*.in); do mv -f $$f $$(echo $$f | sed -e "s/^package-/$(PACKAGE_PREFIX)/g") ; done
+	cd $(BUILD_DIR)/debian ; for f in $$(ls -1 *.in | sed -e "s/\.in$$//"); do sed \
 	    -e "s/\$${package_owner}/$(PACKAGE_OWNER)/g" \
 	    -e "s/\$${package_folder}/$(PACKAGE_FOLDER)/g" \
 	    -e "s/\$${package_prefix}/$(PACKAGE_PREFIX)/g" \
 	    $$f.in > $$f ; rm -f $$f.in ; done
-	ln -s ../../$(FILENAME) build/deb/$(PACKAGE_PREFIX)somi_$$(dpkg-parsechangelog -l build/deb/somi/debian/changelog -S version | sed -e "s/\-[0-9]\+//").orig.tar.gz
-	@echo "Build dynamic dependencies..."
-	DYNAMIC_BUILD_DEPS=$$(bash build/deb/somi/debian/$(PACKAGE_PREFIX)somi-build.customdeps); \
-	    DYNAMIC_CORE_DEPS=$$(bash build/deb/somi/debian/$(PACKAGE_PREFIX)somi-core.customdeps); \
-	    if [ -z "$$DYNAMIC_BUILD_DEPS" -o -z "$$DYNAMIC_CORE_DEPS" ]; then \
-		echo "Error: Dynamic dependencies scripts failed!"; \
-		exit 1; \
-	    fi; \
-	    echo "Fetched from customdeps: $$DYNAMIC_BUILD_DEPS : $$DYNAMIC_CORE_DEPS"; \
-	    sed -i -e "s|@DYNAMIC_BUILD_DEPS@|$$DYNAMIC_BUILD_DEPS|g" -e "s|@DYNAMIC_CORE_DEPS@|$$DYNAMIC_CORE_DEPS|g" build/deb/somi/debian/control
-	cd build/deb/somi ; tar -xzf ../../../$(SOMI_FILENAME) --strip-components=1
-	cd build/deb/somi/doc/manual ; tar -xzf ../../../../../$(MANUAL_FILENAME) --strip-components=1
+	ln -s ../../$(FILENAME) build/deb/$(PACKAGE_PREFIX)somi_$$(dpkg-parsechangelog -l $(BUILD_DIR)/debian/changelog -S version | sed -e "s/\-[0-9]\+//").orig.tar.gz
+	cd $(BUILD_DIR) ; tar --no-same-owner -xzf ../../../$(SOMI_FILENAME) --strip-components=1
+	cd $(BUILD_DIR)/doc/manual ; tar --no-same-owner -xzf ../../../../../$(MANUAL_FILENAME) --strip-components=1
+	# Модификация версии в копии debian/changelog
+	cd $(BUILD_DIR) && \
+	    BASE_VER=$$(dpkg-parsechangelog -S Version) && \
+	    sed -i "1s/($${BASE_VER}) [^;]*/($${BASE_VER}$(DIST_SUFFIX)) $(DIST_NAME)/" debian/changelog
 
 deb: sources prepare
 	@if [ -n "$$DH_BSIGN_KEYID" ]; then apt-get install --no-install-recommends -y bsign ; fi
 	@echo "=== Запуск установки зависимостей ==="
-	@cd build/deb/somi && \
-	    if sudo mk-build-deps -i -t "apt-get --no-install-recommends -y"; then \
+	@cd $(BUILD_DIR) && \
+	    if sudo --preserve-env=DEB_BUILD_PROFILES mk-build-deps -i -t "apt-get --no-install-recommends -y"; then \
 	    echo "=== [УСПЕХ] Зависимости успешно установлены ==="; \
 	    echo "Удаляем временный .deb файл..."; \
 	    sudo rm -f *build-deps_*_all.deb; \
@@ -119,7 +129,7 @@ deb: sources prepare
 	    echo "Поиск .deb файла для диагностики..."; \
 	    DEB_FILE=$$(ls -t *build-deps_*_all.deb 2>/dev/null | head -n 1); \
 	    if [ -z "$$DEB_FILE" ]; then \
-		echo "Критическая ошибка: .deb файл не найден в build/deb/somi/"; \
+		echo "Критическая ошибка: .deb файл не найден в $(BUILD_DIR)/"; \
 		exit 1; \
 	    fi; \
 	    echo "Найден файл: $$DEB_FILE"; \
@@ -130,7 +140,7 @@ deb: sources prepare
 	    echo "\nВнимание: Файл $$DEB_FILE оставлен для ручного анализа. Удалите его вручную после исправления ошибок."; \
 	    exit 1; \
 	fi
-	cd build/deb/somi ; dpkg-buildpackage --build=binary -uc -us -j$(shell nproc)
+	cd $(BUILD_DIR) ; dpkg-buildpackage --build=binary -uc -us -j$(BUILD_NPROC)
 
 clean:
 	rm -f control-stamp

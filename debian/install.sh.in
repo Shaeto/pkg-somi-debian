@@ -5,6 +5,7 @@ PERL_VENDORARCH=$(perl -MConfig -e 'print substr($Config{vendorarch},1)')
 ROUTER_VERSION=$(dpkg-parsechangelog -S version)
 
 # Create the target build directory hierarchy
+mkdir -p $BUILD_ROOT/etc/${package_folder}
 mkdir -p $BUILD_ROOT/usr/{bin,sbin}
 mkdir -p $BUILD_ROOT/var/{log,run,lib}/${package_folder}
 mkdir -p $BUILD_ROOT/var/lib/${package_folder}/{conf,support,patches/state}
@@ -53,7 +54,13 @@ install -d -m 750 $BUILD_ROOT/run/${package_folder}/session/php
 
 # install apache config for SOMI UI
 install -m644 conf/httpd/somi.conf $BUILD_ROOT/etc/apache2/sites-available/${package_folder}.conf
-install -m644 conf/httpd/somi_access.conf $BUILD_ROOT/etc/apache2/conf.d/somi.d/somi_access.conf
+install -m644 conf/httpd/somiapi.conf $BUILD_ROOT/etc/apache2/conf.d/somi.d/somiapi.conf
+install -m644 conf/httpd/http-somiapi.conf $BUILD_ROOT/etc/apache2/conf.d/somi.d/http-somiapi.conf
+install -m644 conf/httpd/https-somiapi.conf $BUILD_ROOT/etc/apache2/conf.d/somi.d/https-somiapi.conf
+install -m644 conf/httpd/somiui.conf $BUILD_ROOT/etc/apache2/conf.d/somi.d/somiui.conf
+install -m644 conf/httpd/http-somiui.conf $BUILD_ROOT/etc/apache2/conf.d/somi.d/http-somiui.conf
+install -m644 conf/httpd/https-somiui.conf $BUILD_ROOT/etc/apache2/conf.d/somi.d/https-somiui.conf
+install -m644 conf/httpd/https-somi_redirect.conf $BUILD_ROOT/etc/apache2/conf.d/somi.d/https-somi_redirect.conf
 echo "Define SOMI_DEBIAN debian" > $BUILD_ROOT/etc/apache2/conf.d/somi.d/general-platform.conf
 
 # install somi logrotate config

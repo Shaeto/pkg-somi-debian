@@ -1,3 +1,4 @@
+etc/${package_folder}
 run/${package_folder}
 run/${package_folder}/session
 run/${package_folder}/session/php

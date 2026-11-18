@@ -1,4 +1,5 @@
-#!/bin/bash
+#!/bin/sh
+set -e
 
 # Функция для определения контейнеризации
 is_container() {
@@ -19,89 +20,77 @@ is_container() {
     return 1
 }
 
-if   [ "configure" = "$1" ] && [ "." = ".$2" ]; then  shift ; set -- "1" "$@"
-elif [ "configure" = "$1" ] && [ "." != ".$2" ]; then shift ; set -- "2" "$@"
-fi
+SERVICES="somiworkd.service somiauditd.service somiadmind.service somistatd.service somid.service somiipcd.service"
 
-deb-systemd-helper enable 'somiworkd.service' >/dev/null || true
-deb-systemd-helper enable 'somiauditd.service' >/dev/null || true
-deb-systemd-helper enable 'somiadmind.service' >/dev/null || true
-deb-systemd-helper enable 'somistatd.service' >/dev/null || true
-deb-systemd-helper enable 'somid.service' >/dev/null || true
-deb-systemd-helper enable 'somiipcd.service' >/dev/null || true
+case "$1" in
+    configure)
+        # 1. Включаем автозапуск сервисов
+        for srv in $SERVICES; do
+            deb-systemd-helper enable "$srv" >/dev/null || true
+        done
 
-if [ -d /var/${package_folder} ] ; then
-    /bin/chown somi:somi /var/${package_folder} || true
-else
-    mkdir /var/${package_folder} || true
-    /bin/chown somi:somi /var/${package_folder} || true
-fi
+        # 2. Создаем рабочие каталоги и назначаем владельца somi:somi
+        for dir in \
+            "/var/${package_folder}" \
+            "/var/${package_folder}/events" \
+            "/var/log/${package_folder}" \
+            "/var/lib/${package_folder}" \
+            "/var/cache/${package_folder}"
+        do
+            mkdir -p "$dir"
+            chown -R somi:somi "$dir" || true
+        done
 
-if [ -d /var/${package_folder}/events ] ; then
-    /bin/chown somi:somi /var/${package_folder}/events || true
-else
-    mkdir /var/${package_folder}/events || true
-    /bin/chown somi:somi /var/${package_folder}/events || true
-fi
+        if [ -d "/var/run/${package_folder}" ]; then
+            chown -R somi:somi "/var/run/${package_folder}" || true
+        fi
 
-if [ -d /var/log/${package_folder} ] ; then
-    /bin/chown -R somi:somi /var/log/${package_folder} || true
-else
-    mkdir /var/log/${package_folder} || true
-    /bin/chown -R somi:somi /var/log/${package_folder} || true
-fi
+        # 3. Действия, которые не выполняются внутри контейнера
+        if ! is_container; then
+            # Инициализируем или обновляем БД
+            if [ -x "/usr/share/${package_folder}/database/schema.install" ]; then
+                "/usr/share/${package_folder}/database/schema.install" >> "/var/log/${package_folder}/schema.install.log" 2>&1 || true
+            fi
 
-if [ -d /var/lib/${package_folder} ] ; then
-    /bin/chown -R somi:somi /var/lib/${package_folder} || true
-else
-    mkdir /var/lib/${package_folder}
-    /bin/chown -R somi:somi /var/lib/${package_folder} || true
-fi
+            # Запускаем скрипты-патчи
+            if [ -d "/usr/share/${package_folder}/patches/core" ]; then
+                mkdir -p "/var/run/${package_folder}/patches"
+                for patch in "/usr/share/${package_folder}/patches/core"/*.post; do
+                    [ -f "$patch" ] || continue
+                    patch_name=$(basename "$patch")
+                    "$patch" > "/var/run/${package_folder}/patches/core_${patch_name}.log" 2>&1 || true
+                done
+            fi
 
-if [ -d /var/cache/${package_folder} ] ; then
-    /bin/chown -R somi:somi /var/cache/${package_folder} || true
-else
-    mkdir /var/cache/${package_folder}
-    /bin/chown -R somi:somi /var/cache/${package_folder} || true
-fi
+            # Перезапускаем сервисы
+            deb-systemd-invoke daemon-reload >/dev/null || true
+            for srv in $SERVICES; do
+                deb-systemd-invoke restart "$srv" >/dev/null || true
+            done
+        fi
 
-if [ -d /var/run/${package_folder} ] ; then
-    /bin/chown -R somi:somi /var/run/${package_folder} || true
-fi
+        # 4. Настраиваем crontab пользователя somi без временных файлов в /tmp
+        crontab -u somi - << 'EOF' || true
+0,15,30,45 * * * * /usr/bin/somi_gen_stats > /dev/null 2>&1
+0,15,30,45 * * * * /usr/bin/somi_gen_log_stats > /dev/null 2>&1
+0,15,30,45 * * * * /usr/bin/somi_get_vna_stats > /dev/null 2>&1
+5 5 * * * /usr/bin/somi_cleanup > /dev/null 2>&1
+*/5 * * * * /usr/bin/somi_gen_graph > /dev/null 2>&1
+EOF
 
-# следующие шаги мы не делаем если работаем в контейнере
-if ! is_container; then
-  # инициализируем или обновляем БД
-  /usr/share/${package_folder}/database/schema.install >> /var/log/${package_folder}/schema.install.log 2>&1 || :
+        # 5. Удаляем флаг проведения обновления
+        rm -f "/var/lib/${package_folder}/upgrading" 2>/dev/null || true
+        ;;
 
-  # запускаем скрипты-патчи
-  if [ -d /usr/share/${package_folder}/patches/core ]; then
-  ( mkdir -p  /var/run/${package_folder}/patches
-    cd /usr/share/${package_folder}/patches/core
-    for i in *.post ; do
-      ./$i > "/var/run/${package_folder}/patches/core_${i}.log" 2>&1 || :
-    done
-  )
-  fi
+    abort-upgrade|abort-remove|abort-deconfigure)
+        ;;
 
-  # запускаем сервисы
-  deb-systemd-invoke restart 'somiworkd.service' >/dev/null || true
-  deb-systemd-invoke restart 'somiauditd.service' >/dev/null || true
-  deb-systemd-invoke restart 'somiadmind.service' >/dev/null || true
-  deb-systemd-invoke restart 'somistatd.service' >/dev/null || true
-  deb-systemd-invoke restart 'somid.service' >/dev/null || true
-  deb-systemd-invoke restart 'somiipcd.service' >/dev/null || true
-fi
+    *)
+        echo "postinst called with unknown argument \`$1'" >&2
+        exit 1
+        ;;
+esac
 
-echo "0,15,30,45 * * * * /usr/bin/somi_gen_stats > /dev/null 2>&1" > /tmp/somi_crontab
-echo "0,15,30,45 * * * * /usr/bin/somi_gen_log_stats > /dev/null 2>&1" >> /tmp/somi_crontab
-echo "0,15,30,45 * * * * /usr/bin/somi_get_vna_stats > /dev/null 2>&1" >> /tmp/somi_crontab
-echo "5 5 * * * /usr/bin/somi_cleanup > /dev/null 2>&1" >> /tmp/somi_crontab
-echo "*/5 * * * * /usr/bin/somi_gen_graph > /dev/null 2>&1" >> /tmp/somi_crontab
-/usr/bin/crontab -u somi /tmp/somi_crontab || :
-rm -f /tmp/somi_crontab || :
+#DEBHELPER#
 
-# удаляем флаг проведения обновления
-if [ -f /var/lib/${package_folder}/upgrading ] ; then
-  rm -f /var/lib/${package_folder}/upgrading 2>&1 || :
-fi
+exit 0

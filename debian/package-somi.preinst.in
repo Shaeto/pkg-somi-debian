@@ -1,22 +1,23 @@
 #!/bin/bash
 
-if   [ "install" = "$1" ]; then
+SERVICES="somiworkd.service somiauditd.service somiadmind.service somistatd.service somid.service somiipcd.service"
+
+if [ "install" = "$1" ]; then
     # check if user somi is available
     /usr/bin/id somi > /dev/null 2>&1
     if [ $? -eq 1 ]; then
-	/usr/sbin/useradd -d /var/${package_folder} -r -s "/usr/sbin/nologin" somi > /dev/null 2>&1 || true
-	/usr/sbin/groupadd -f somi > /dev/null 2>&1 || true
-	mkdir -p /var/${package_folder} || true
-	chown somi:somi /var/${package_folder} || true
-	if [ -x /usr/sbin/usermac ] ; then
-	    /usr/sbin/usermac -z somi > /dev/null || true
-	fi
+        /usr/sbin/useradd -d /var/${package_folder} -r -s "/usr/sbin/nologin" somi > /dev/null 2>&1 || true
+        /usr/sbin/groupadd -f somi > /dev/null 2>&1 || true
+        mkdir -p /var/${package_folder} || true
+        chown somi:somi /var/${package_folder} || true
+        if [ -x /usr/sbin/usermac ] ; then
+            /usr/sbin/usermac -z somi > /dev/null || true
+        fi
     fi
 elif [ "$1" = "upgrade" ] ; then
-    deb-systemd-invoke stop 'somiworkd.service' >/dev/null || true
-    deb-systemd-invoke stop 'somiauditd.service' >/dev/null || true
-    deb-systemd-invoke stop 'somiadmind.service' >/dev/null || true
-    deb-systemd-invoke stop 'somistatd.service' >/dev/null || true
-    deb-systemd-invoke stop 'somid.service' >/dev/null || true
-    deb-systemd-invoke stop 'somiipcd.service' >/dev/null || true
+    for srv in $SERVICES; do
+      deb-systemd-invoke stop "$srv" >/dev/null || true
+    done
 fi
+
+exit 0

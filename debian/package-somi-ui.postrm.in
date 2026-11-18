@@ -1,8 +1,30 @@
-#!/bin/bash
-if   [ "remove" = "$1" ]; then  shift ; set -- "0" "$@"
-    /usr/sbin/a2dissite ${package_prefix}somi || true
-elif [ "upgrade" = "$1" ]; then shift ; set -- "1" "$@"
-fi
+#!/bin/sh
+set -e
 
-#chgrp -R root /var/${package_prefix}somi || :
-#chgrp -R root /var/lib/${package_prefix}somi || :
+case "$1" in
+    remove)
+        deb-systemd-helper mask 'somiui.service' >/dev/null || true
+        if [ -x /usr/sbin/a2dissite ]; then
+            /usr/sbin/a2dissite "${package_prefix}somi" >/dev/null || true
+        fi
+        deb-systemd-invoke reload 'apache2.service' >/dev/null || true
+        ;;
+
+    purge)
+        deb-systemd-helper purge 'somiui.service' >/dev/null || true
+        deb-systemd-helper unmask 'somiui.service' >/dev/null || true
+        rm -f "/etc/${package_folder}/session.secret"
+        ;;
+
+    upgrade|failed-upgrade|abort-install|abort-upgrade|disappear)
+        ;;
+
+    *)
+        echo "postrm called with unknown argument \`$1'" >&2
+        exit 1
+        ;;
+esac
+
+#DEBHELPER#
+
+exit 0

@@ -1,5 +1,3 @@
-/etc/cron.d/somi_report_state
-/etc/logrotate.d/somilog
 /var/lib/${package_folder}/pki/openssl.conf
 /var/lib/${package_folder}/pki/tls/dh_1024_default.pem
 /var/lib/${package_folder}/pki/tls/dh_2048_default.pem

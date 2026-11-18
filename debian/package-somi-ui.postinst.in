@@ -1,29 +1,92 @@
-#!/bin/bash
-if   [ "configure" = "$1" ] && [ "." = ".$2" ]; then  shift ; set -- "1" "$@"
-elif [ "configure" = "$1" ] && [ "." != ".$2" ]; then shift ; set -- "2" "$@"
-fi
+#!/bin/sh
+set -e
 
-if [ ! -d "/var/run/${package_folder}/patches" ] ; then
-  mkdir /var/run/${package_folder}/patches || :
-fi
+# Функция для определения контейнеризации
+is_container() {
+    if command -v systemd-detect-virt >/dev/null 2>&1; then
+        if systemd-detect-virt -c >/dev/null 2>&1; then
+            return 0
+        fi
+    fi
 
-# run custom post install scripts
-if [ -d /usr/share/${package_folder}/patches/ui ]; then
-( cd /usr/share/${package_folder}/patches/ui
-  for i in *.post ; do
-    ./$i > "/var/run/${package_folder}/patches/ui_${i}.log" 2>&1 || :
-  done
-)
-fi
+    if [ -f /proc/1/cgroup ] && grep -qE 'docker|kubepods|containerd|lxc' /proc/1/cgroup; then
+        return 0
+    fi
 
-chown -R somi:somi /var/lib/${package_folder} || true
+    if [ -f /.dockerenv ]; then
+        return 0
+    fi
 
-/usr/sbin/a2enmod proxy > /dev/null || true
-/usr/sbin/a2enmod proxy_http > /dev/null || true
-/usr/sbin/a2enmod proxy_wstunnel > /dev/null || true
-/usr/sbin/a2enmod headers > /dev/null || true
-/usr/sbin/a2enmod rewrite > /dev/null || true
-/usr/sbin/a2enmod ssl > /dev/null || true
-/usr/sbin/a2ensite ${package_prefix}somi > /dev/null || true
+    return 1
+}
 
-deb-systemd-invoke restart 'apache2.service' >/dev/null || true
+case "$1" in
+    configure)
+        # Включаем автозапуск сервиса somiui
+        deb-systemd-helper enable 'somiui.service' >/dev/null || true
+
+        # Перезапускаем сервис (если не в контейнере)
+        if ! is_container; then
+            deb-systemd-invoke daemon-reload >/dev/null || true
+            deb-systemd-invoke restart 'somiui.service' >/dev/null || true
+        fi
+
+        # Генерируем секретный ключ для сессий (если его еще нет)
+        SECRET_DIR="/etc/${package_folder}"
+        SECRET_FILE="${SECRET_DIR}/session.secret"
+
+        if [ ! -f "$SECRET_FILE" ]; then
+            mkdir -p "$SECRET_DIR"
+            chown root:somi "$SECRET_DIR" || true
+            chmod 0750 "$SECRET_DIR"
+
+            umask 027
+            openssl rand -hex 32 > "$SECRET_FILE"
+            chown root:somi "$SECRET_FILE" || true
+            chmod 0640 "$SECRET_FILE"
+        fi
+
+        # Запускаем пользовательские скрипты-патчи UI
+        if [ -d "/usr/share/${package_folder}/patches/ui" ]; then
+            mkdir -p "/var/run/${package_folder}/patches"
+            for patch in "/usr/share/${package_folder}/patches/ui"/*.post; do
+                [ -f "$patch" ] || continue
+                patch_name=$(basename "$patch")
+                "$patch" > "/var/run/${package_folder}/patches/ui_${patch_name}.log" 2>&1 || true
+            done
+        fi
+
+        # Выставляем владельца на рабочий каталог
+        if [ -d "/var/lib/${package_folder}" ]; then
+            chown -R somi:somi "/var/lib/${package_folder}" || true
+        fi
+
+        # Включаем необходимые модули и виртуальный хост Apache
+        if [ -x /usr/sbin/a2enmod ]; then
+            for mod in proxy proxy_http proxy_wstunnel headers rewrite ssl; do
+                /usr/sbin/a2enmod "$mod" >/dev/null || true
+            done
+        fi
+
+        if [ -x /usr/sbin/a2ensite ]; then
+            /usr/sbin/a2ensite "${package_prefix}somi" >/dev/null || true
+        fi
+
+        # Перезапускаем Apache (если не в контейнере)
+        if ! is_container; then
+            deb-systemd-invoke restart 'apache2.service' >/dev/null || true
+        fi
+        ;;
+
+    abort-upgrade|abort-remove|abort-deconfigure)
+        ;;
+
+    *)
+        echo "postinst called with unknown argument \`$1'" >&2
+        exit 1
+        ;;
+esac
+
+#DEBHELPER#
+
+exit 0
