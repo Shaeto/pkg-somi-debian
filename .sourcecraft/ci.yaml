@@ -172,5 +172,13 @@ workflows:
       #GPG_CODESIGN_KEY_PASS: ${{ secrets.GPG_CODESIGN_KEY_PASS }}
 
   build-debian-alse18-selfhosted:
-    uses: build-debian-alse18
     runs_on: self-hosted
+    uses: build-deb-template
+    with:
+      DISTRO: "alse1.8"
+      BASE_IMAGE: "registry.astralinux.ru/library/astra/ubi18:latest"
+      REGISTRY_HOST: "registry.yandexcloud.net"
+      REGISTRY_URL: "https://registry.yandexcloud.net/debian/cn1opanr3c57rsgectr8"
+      REGISTRY_KEY_URL: "https://sourcecraft.dev/api/file/novoscript/novoscript/keys/novoscript_deb_2026_yandex_cloud_registry_pub.asc?rev=master"
+      #GPG_CODESIGN_KEY_BASE64: ${{ secrets.GPG_CODESIGN_KEY_BASE64 }}
+      #GPG_CODESIGN_KEY_PASS: ${{ secrets.GPG_CODESIGN_KEY_PASS }}
