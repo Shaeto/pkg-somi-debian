@@ -40,6 +40,7 @@ install -m644 conf/systemd/somiworkd.service $BUILD_ROOT/lib/systemd/system/somi
 install -m644 conf/systemd/somiauditd.service $BUILD_ROOT/lib/systemd/system/somiauditd.service
 install -m644 conf/systemd/somiadmind.service $BUILD_ROOT/lib/systemd/system/somiadmind.service
 install -m644 conf/systemd/somistatd.service $BUILD_ROOT/lib/systemd/system/somistatd.service
+install -m644 conf/systemd/somiui.service $BUILD_ROOT/lib/systemd/system/somiui.service
 
 # add vendor specific dictionaries to dcmtk search path
 mkdir -p $BUILD_ROOT/usr/share/dcmtk
