@@ -172,5 +172,5 @@ workflows:
       #GPG_CODESIGN_KEY_PASS: ${{ secrets.GPG_CODESIGN_KEY_PASS }}
 
   build-debian-alse18-selfhosted:
-    uses: build-deb-template
+    uses: build-debian-alse18
     runs_on: self-hosted
