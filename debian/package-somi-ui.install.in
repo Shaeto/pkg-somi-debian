@@ -10,4 +10,7 @@ usr/share/${package_folder}/patches/ui/*
 # internationalization
 usr/share/locale/*/*/${package_prefix}somi.mo
 
-/usr/share/${package_folder}/web/*
+usr/share/${package_folder}/web/*
+
+# systemd services
+lib/systemd/system/somiui.service

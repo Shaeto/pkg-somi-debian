@@ -54,8 +54,6 @@ lib/systemd/system/somiauditd.service
 lib/systemd/system/somiadmind.service
 lib/systemd/system/somistatd.service
 
-/etc/tmpfiles.d/*
-
 usr/share/${package_folder}/tools/pki/*
 usr/share/${package_folder}/openapi/*
 usr/share/${package_folder}/schemas/*

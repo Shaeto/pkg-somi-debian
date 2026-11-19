@@ -21,9 +21,17 @@ override_dh_auto_install:
 	mkdir -p debian/tmp
 	bash debian/install.sh
 
+override_dh_installtmpfiles:
+	cp -a conf/tmpfiles/somi.tmpfiles.conf debian/${package_prefix}somi.tmpfiles
+	dh_installtmpfiles
+
 override_dh_md5sums:
 	debian/dh_bsign
 	dh_md5sums
 
 override_dh_installsystemd:
 	dh_installsystemd --no-enable --no-start
+
+override_dh_clean:
+	rm -f debian/${package_prefix}somi.tmpfiles
+	dh_clean

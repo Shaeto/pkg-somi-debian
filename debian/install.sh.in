@@ -47,10 +47,6 @@ cp -f $BUILD_ROOT/usr/share/${package_folder}/somi.dic $BUILD_ROOT/usr/share/dcm
 # install state reporting cron task
 mkdir -p $BUILD_ROOT/etc/cron.d
 install -m644 conf/crontab/somi_report_state $BUILD_ROOT/etc/cron.d/somi_report_state
-# install tmpfiles.d rules
-mkdir -p $BUILD_ROOT/etc/tmpfiles.d
-install -m 644 conf/tmpfiles/somi.tmpfiles.conf $BUILD_ROOT/etc/tmpfiles.d/somi.conf
-install -d -m 750 $BUILD_ROOT/run/${package_folder}/session/php
 
 # install apache config for SOMI UI
 install -m644 conf/httpd/somi.conf $BUILD_ROOT/etc/apache2/sites-available/${package_folder}.conf
