@@ -47,7 +47,7 @@ Build-Depends: debhelper-compat (= 13),
                libzip-dev,
                zlib1g-dev,
                libutfcpp-dev,
-               ${package_prefix}somi-libdcmtk-dev (= 3.7.0-11),
+               ${package_prefix}somi-libdcmtk-dev (= 3.7.0-12),
                libmojolicious-perl (>= 7.21),
 # documentation
                pandoc,
