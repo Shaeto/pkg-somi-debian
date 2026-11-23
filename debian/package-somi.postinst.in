@@ -39,11 +39,8 @@ case "$1" in
         do
             mkdir -p "$dir"
             chown -R somi:somi "$dir" || true
+            chmod 0750 "$dir" || true
         done
-
-        if [ -d "/var/run/${package_folder}" ]; then
-            chown -R somi:somi "/var/run/${package_folder}" || true
-        fi
 
         # 3. Действия, которые не выполняются внутри контейнера
         if ! is_container; then
