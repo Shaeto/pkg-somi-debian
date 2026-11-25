@@ -5,5 +5,4 @@
 /var/lib/${package_folder}/conf/database.xml
 /var/lib/${package_folder}/conf/tagMetaTable.xml
 /var/lib/${package_folder}/support/servers.list
-/var/lib/${package_folder}/runwizard
 /var/lib/${package_folder}/conf/logfactory.yml
