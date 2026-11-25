@@ -14,8 +14,7 @@ var/lib/${package_folder}/conf/logger.cfg
 var/lib/${package_folder}/conf/tagMetaTable.xml
 var/lib/${package_folder}/support/*
 # var/lib/${package_folder}/scripts/${package_folder}/*
-var/lib/${package_folder}/runwizard
-var/lib/${package_folder}/version
+var/lib/${package_folder}/deployed
 var/lib/${package_folder}/conf/hl7templates/*
 var/lib/${package_folder}/conf/templates/*
 
@@ -59,6 +58,7 @@ usr/share/${package_folder}/openapi/*
 usr/share/${package_folder}/schemas/*
 
 usr/share/doc/${package_folder}/CHANGELOG.md
+usr/share/${package_folder}/version
 
 # internationalization
 #usr/share/locale/*/*/${package_prefix}somi.mo

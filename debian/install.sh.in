@@ -71,7 +71,7 @@ install -m644 conf/support/support_servers.list $BUILD_ROOT/var/lib/${package_fo
 find $BUILD_ROOT/$PERL_VENDORARCH/ -type f -name .packlist -exec rm -f {} \;
 find $BUILD_ROOT/$PERL_VENDORARCH/ -depth -type d -exec rmdir {} 2>/dev/null \;
 # touch "factory clean" flags
-echo "1" > $BUILD_ROOT/var/lib/${package_folder}/runwizard
+echo "1" > $BUILD_ROOT/var/lib/${package_folder}/deployed
 
 # make version info
-echo "$ROUTER_VERSION" > $BUILD_ROOT/var/lib/${package_folder}/version
+echo "$ROUTER_VERSION" > $BUILD_ROOT/usr/share/${package_folder}/version
