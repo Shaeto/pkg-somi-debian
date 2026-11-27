@@ -1,3 +1,9 @@
+${package_prefix}somi (4.5.0-58) unstable; urgency=low
+
+  * release 4.5.0-58
+
+ -- Evgeny Sabelskiy <evgeny.sabelskiy@yandex.ru>  Fri, 27 Nov 2026 18:48:00 +0300
+
 ${package_prefix}somi (4.5.0-57) unstable; urgency=low
 
   * release 4.5.0-57
