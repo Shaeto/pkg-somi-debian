@@ -81,8 +81,12 @@ endif
 DIST_SUFFIX ?=
 DIST_NAME ?= unstable
 
-BUILD_NPROC ?= $(shell nproc)
 BUILD_DIR = build/deb/somi
+
+BUILD_NPROC ?= 16
+REAL_NPROC := $(shell nproc)
+# Выбираем минимальное значение между BUILD_NPROC и REAL_NPROC
+JOBS := $(shell printf "%s\n%s\n" $(BUILD_NPROC) $(REAL_NPROC) | sort -n | head -n1)
 
 ifeq ($(strip $(DEB_BUILD_PROFILES)),)
     export DEB_BUILD_PROFILES = pkg.somi.bookworm
@@ -137,7 +141,8 @@ deb: sources prepare
 	    echo "\nВнимание: Файл $$DEB_FILE оставлен для ручного анализа. Удалите его вручную после исправления ошибок."; \
 	    exit 1; \
 	fi
-	cd $(BUILD_DIR) ; dpkg-buildpackage --build=binary -uc -us -j$(BUILD_NPROC)
+	@echo "Используем потоков: $(JOBS) (лимит: $(BUILD_NPROC), доступно: $(REAL_NPROC))"
+	cd $(BUILD_DIR) ; dpkg-buildpackage --build=binary -uc -us -j$(JOBS)
 
 clean:
 	rm -f control-stamp
