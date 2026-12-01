@@ -28,10 +28,12 @@ jobs:
             debian-13-trixie)
               echo "distro=trixie" >> $GITHUB_OUTPUT
               echo "image=debian:trixie" >> $GITHUB_OUTPUT
+              echo "deb_build_profiles=pkg.somi.trixie" >> $GITHUB_OUTPUT
               ;;
             debian-12-bookworm)
               echo "distro=bookworm" >> $GITHUB_OUTPUT
               echo "image=debian:bookworm" >> $GITHUB_OUTPUT
+              echo "deb_build_profiles=pkg.somi.bookworm" >> $GITHUB_OUTPUT
               ;;
           esac
 
@@ -43,4 +45,5 @@ jobs:
       registry_key_url: 'https://sourcecraft.dev/api/file/novoscript/novoscript/keys/novoscript_deb_2026_yandex_cloud_registry_pub.asc?rev=master'
       distro: ${{ needs.resolve-platform.outputs.distro }}
       image: ${{ needs.resolve-platform.outputs.image }}
+      deb_build_profiles: ${{ needs.resolve-platform.outputs.deb_build_profiles }}
     secrets: inherit

@@ -3,6 +3,11 @@ name: Template - Build and Push DEB to Yandex Registry
 on:
   workflow_call:
     inputs:
+      deb_build_profiles:
+        description: 'Debian build profiles (e.g. pkg.somi.trixie)'
+        required: false
+        type: string
+        default: ''
       registry_url:
         description: 'URL реестра для выгрузки'
         required: true
@@ -31,6 +36,8 @@ on:
         required: false
       GPG_CODESIGN_KEY_PASS:
         required: false
+env:
+  DEB_BUILD_PROFILES: ${{ inputs.deb_build_profiles }}
 
 jobs:
   build-and-upload:
@@ -98,6 +105,7 @@ jobs:
       - name: Build .deb package for ${{ inputs.distro }}
         run: |
           mkdir -p build_logs
+          echo "Активные профили: $DEB_BUILD_PROFILES"
           make deb 2>&1 | tee build_logs/compile.log
 
       - name: Cleanup GPG keys
