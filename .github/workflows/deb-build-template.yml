@@ -124,6 +124,15 @@ jobs:
         run: |
           ls -lh build/deb/*.deb
 
+      - name: Save .deb artifacts as backup
+        uses: actions/upload-artifact@v4
+        with:
+          name: deb-packages-${{ inputs.distro }}
+          path: |
+            build/deb/*.deb
+            !build/deb/*-dbgsym_*.deb
+          retention-days: 3
+
       - name: Upload .deb to Yandex Cloud Registry
         env:
           YC_API_KEY: ${{ secrets.YC_API_KEY }}
@@ -146,14 +155,31 @@ jobs:
                 ;;
             esac
 
-            echo "Uploading $filename to $REGISTRY_URL (dist=$DISTRO, comp=$COMPONENT)..."
-            curl --fail-with-body -sS \
+            file_size=$(du -h "$deb_file" | cut -f1)
+            echo "Uploading $filename ($file_size) to $REGISTRY_URL (dist=$DISTRO, comp=$COMPONENT)..."
+
+            curl --fail-with-body \
+              --show-error \
+              --silent \
+              --http1.1 \
+              -H "Expect:" \
+              --connect-timeout 20 \
+              --max-time 600 \
+              --speed-time 30 \
+              --speed-limit 10240 \
+              --keepalive-time 30 \
+              --retry 5 \
+              --retry-delay 5 \
+              --retry-max-time 900 \
+              --retry-all-errors \
               --user "api_key:${YC_API_KEY}" \
               --url-query "dist=${DISTRO}" \
               --url-query "comp=${COMPONENT}" \
               --upload-file "$deb_file" \
               "${REGISTRY_URL}/upload/"
+
             echo ""
+            echo "Successfully uploaded $filename"
             uploaded=$((uploaded + 1))
           done
 
