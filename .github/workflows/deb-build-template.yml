@@ -36,8 +36,6 @@ on:
         required: false
       GPG_CODESIGN_KEY_PASS:
         required: false
-env:
-  DEB_BUILD_PROFILES: ${{ inputs.deb_build_profiles }}
 
 jobs:
   build-and-upload:
@@ -51,6 +49,7 @@ jobs:
       COMPONENT: ${{ inputs.component }}
       REGISTRY_URL: ${{ inputs.registry_url }}
       REGISTRY_KEY_URL: ${{ inputs.registry_key_url }}
+      DEB_BUILD_PROFILES: ${{ inputs.deb_build_profiles }}
 
     steps:
       - name: Checkout repository

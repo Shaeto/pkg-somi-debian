@@ -21,6 +21,7 @@ jobs:
     outputs:
       distro: ${{ steps.map.outputs.distro }}
       image: ${{ steps.map.outputs.image }}
+      deb_build_profiles: ${{ steps.map.outputs.deb_build_profiles }}
     steps:
       - id: map
         run: |
