@@ -19,9 +19,19 @@ MANUAL_FILENAME = SOURCES/$(PACKAGE_PREFIX)somi-manual-$(MANUAL_GIT_REF).tar.gz
 #SOMI_DOC_REPOSITORY = https://gitflic.ru/project/novoscript/somi-doc.git
 #REPO_SOURCE_TYPE = git
 
-SOMI_SRC_REPOSITORY = https://codeload.sourcecraft.tech/novoscript/somi/tarball/refs/heads/$(SOMI_GIT_REF)
-SOMI_DOC_REPOSITORY = https://codeload.sourcecraft.tech/novoscript/somi-doc/tarball/refs/heads/$(MANUAL_GIT_REF)
-REPO_SOURCE_TYPE = http
+ifeq ($(GITHUB_ACTIONS),true)
+    DEFAULT_SOMI_SRC_REPOSITORY = https://github.com/Shaeto/somi/archive/$(DCMTK_GIT_REF).tar.gz
+    DEFAULT_SOMI_DOC_REPOSITORY = https://github.com/Shaeto/somi-doc/archive/$(DCMTK_GIT_REF).tar.gz
+    DEFAULT_REPO_SOURCE_TYPE = http
+else
+    DEFAULT_SOMI_SRC_REPOSITORY = https://codeload.sourcecraft.tech/novoscript/somi/tarball/refs/heads/$(DCMTK_GIT_REF)
+    DEFAULT_SOMI_DOC_REPOSITORY = https://codeload.sourcecraft.tech/novoscript/somi-doc/tarball/refs/heads/$(MANUAL_GIT_REF)
+    DEFAULT_REPO_SOURCE_TYPE = http
+endif
+
+SOMI_SRC_REPOSITORY ?= $(DEFAULT_SOMI_SRC_REPOSITORY)
+SOMI_DOC_REPOSITORY ?= $(DEFAULT_SOMI_DOC_REPOSITORY)
+REPO_SOURCE_TYPE ?= $(DEFAULT_REPO_SOURCE_TYPE)
 
 ifeq ($(REPO_SOURCE_TYPE),http)
 $(info Download source from http git archive)
