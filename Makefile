@@ -38,7 +38,7 @@ $(info Download source from http git archive)
 $(SOMI_FILENAME):
 	mkdir -p SOURCES
 	/usr/bin/curl -sSL -o "$(SOMI_FILENAME)" $(SOMI_SRC_REPOSITORY)
-	tar -tzf $(SOMI_FILENAME) || rm -f $(SOMI_FILENAME)
+	tar -tzf $(SOMI_FILENAME) > /dev/null || rm -f $(SOMI_FILENAME)
 else ifeq ($(REPO_SOURCE_TYPE),git)
 $(info Download source from git archive)
 $(SOMI_FILENAME):
@@ -66,7 +66,7 @@ $(info Download source from http git archive)
 $(MANUAL_FILENAME):
 	mkdir -p SOURCES
 	/usr/bin/curl -sSL -o "$(MANUAL_FILENAME)" $(SOMI_DOC_REPOSITORY)
-	tar -tzf $(MANUAL_FILENAME) || rm -f $(MANUAL_FILENAME)
+	tar -tzf $(MANUAL_FILENAME) > /dev/null || rm -f $(MANUAL_FILENAME)
 else ifeq ($(REPO_SOURCE_TYPE),git)
 $(info Download source from git archive)
 $(MANUAL_FILENAME):
