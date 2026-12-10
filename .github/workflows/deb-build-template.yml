@@ -102,7 +102,9 @@ jobs:
           apt-get update -y
 
       - name: Build .deb package for ${{ inputs.distro }}
+        shell: bash
         run: |
+          set -o pipefail
           mkdir -p build_logs
           echo "Активные профили: $DEB_BUILD_PROFILES"
           make deb 2>&1 | tee build_logs/compile.log
