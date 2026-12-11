@@ -1,7 +1,5 @@
 #!/bin/bash
 
-SERVICES="somiworkd.service somiauditd.service somiadmind.service somistatd.service somid.service somiipcd.service"
-
 if [ "install" = "$1" ]; then
     # check if user somi is available
     /usr/bin/id somi > /dev/null 2>&1
@@ -15,9 +13,9 @@ if [ "install" = "$1" ]; then
         fi
     fi
 elif [ "$1" = "upgrade" ] ; then
-    for srv in $SERVICES; do
-      deb-systemd-invoke stop "$srv" >/dev/null || true
-    done
+    # custom upgrade actions
 fi
+
+#DEBHELPER#
 
 exit 0

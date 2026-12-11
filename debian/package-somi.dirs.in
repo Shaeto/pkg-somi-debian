@@ -1,7 +1,4 @@
 etc/${package_folder}
-run/${package_folder}
-run/${package_folder}/session
-run/${package_folder}/session/php
 var/log/${package_folder}
 var/lib/${package_folder}
 var/lib/${package_folder}/conf

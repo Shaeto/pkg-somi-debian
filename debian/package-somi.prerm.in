@@ -1,13 +1,10 @@
 #!/bin/sh
 set -e
 
-SERVICES="somid.service somiworkd.service somiauditd.service somiadmind.service somistatd.service somiipcd.service"
+#DEBHELPER#
 
 case "$1" in
     remove|deconfigure)
-        for srv in $SERVICES; do
-          deb-systemd-invoke stop "$srv" >/dev/null || true
-        done
         ;;
 
     upgrade|failed-upgrade)
@@ -18,7 +15,5 @@ case "$1" in
         exit 1
         ;;
 esac
-
-#DEBHELPER#
 
 exit 0

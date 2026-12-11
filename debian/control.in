@@ -7,7 +7,6 @@ Build-Depends: debhelper-compat (= 13),
                perl,
                gpg,
                cmake,
-               pandoc,
                libboost-thread1.81-dev <pkg.somi.bookworm>,
                libboost-chrono1.81-dev <pkg.somi.bookworm>,
                libboost-thread1.83-dev <pkg.somi.trixie>,
@@ -66,7 +65,6 @@ Homepage: http://www.novoscript.ru/
 Package: ${package_prefix}somi
 Section: science
 Architecture: any
-Multi-Arch: no
 Depends: ${package_prefix}somi-core (= ${binary:Version}),
 	init-system-helpers,
 	cron,
@@ -81,7 +79,6 @@ Description: SOMI medical data processing and routing system
 Package: ${package_prefix}somi-core
 Section: science
 Architecture: any
-Multi-Arch: no
 Depends: zip,
 	unzip,
 	bzip2,
@@ -133,7 +130,6 @@ Depends: zip,
 	libtext-csv-xs-perl,
 	libfile-readbackwards-perl,
 	libnet-netmask-perl,
-	libxml-simple-perl,
 	libyaml-perl,
 	liblwp-protocol-https-perl,
 	libhttp-message-perl,

@@ -20,16 +20,9 @@ is_container() {
     return 1
 }
 
-SERVICES="somiworkd.service somiauditd.service somiadmind.service somistatd.service somid.service somiipcd.service"
-
 case "$1" in
     configure)
-        # 1. Включаем автозапуск сервисов
-        for srv in $SERVICES; do
-            deb-systemd-helper enable "$srv" >/dev/null || true
-        done
-
-        # 2. Создаем рабочие каталоги и назначаем владельца somi:somi
+        # Создаем рабочие каталоги и назначаем владельца somi:somi
         for dir in \
             "/var/${package_folder}" \
             "/var/${package_folder}/events" \
@@ -42,7 +35,7 @@ case "$1" in
             chmod 0750 "$dir" || true
         done
 
-        # 3. Действия, которые не выполняются внутри контейнера
+        # Действия, которые не выполняются внутри контейнера
         if ! is_container; then
             # Инициализируем или обновляем БД
             if [ -x "/usr/share/${package_folder}/database/schema.install" ]; then
@@ -58,14 +51,9 @@ case "$1" in
                     "$patch" > "/var/run/${package_folder}/patches/core_${patch_name}.log" 2>&1 || true
                 done
             fi
-
-            # Перезапускаем сервисы
-            for srv in $SERVICES; do
-                deb-systemd-invoke restart "$srv" >/dev/null || true
-            done
         fi
 
-        # 4. Настраиваем crontab пользователя somi без временных файлов в /tmp
+        # Настраиваем crontab пользователя somi без временных файлов в /tmp
         crontab -u somi - << 'EOF' || true
 0,15,30,45 * * * * /usr/bin/somi_gen_stats > /dev/null 2>&1
 0,15,30,45 * * * * /usr/bin/somi_gen_log_stats > /dev/null 2>&1
@@ -74,7 +62,7 @@ case "$1" in
 */5 * * * * /usr/bin/somi_gen_graph > /dev/null 2>&1
 EOF
 
-        # 5. Удаляем флаг проведения обновления
+        # Удаляем флаг проведения обновления
         rm -f "/var/lib/${package_folder}/upgrading" 2>/dev/null || true
         ;;
 

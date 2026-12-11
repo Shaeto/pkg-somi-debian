@@ -4,7 +4,7 @@
 #export DH_VERBOSE=1
 
 %:
-	dh $@ --parallel
+	dh $@
 
 override_dh_auto_configure:
 	dh_auto_configure -- -DNSSOMI_PACKAGING_MAINTAINER_MODE=TRUE
@@ -28,9 +28,6 @@ override_dh_installtmpfiles:
 override_dh_md5sums:
 	debian/dh_bsign
 	dh_md5sums
-
-override_dh_installsystemd:
-	dh_installsystemd --no-enable --no-start
 
 override_dh_clean:
 	rm -f debian/${package_prefix}somi.tmpfiles
