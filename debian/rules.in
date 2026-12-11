@@ -3,6 +3,8 @@
 # Uncomment this to turn on verbose mode.
 #export DH_VERBOSE=1
 
+include /usr/share/dpkg/pkg-info.mk
+
 %:
 	dh $@
 
@@ -32,3 +34,7 @@ override_dh_md5sums:
 override_dh_clean:
 	rm -f debian/${package_prefix}somi.tmpfiles
 	dh_clean
+
+execute_after_dh_install:
+	mkdir -p debian/${package_prefix}somi-weasis/usr/share/${package_folder}/weasis
+	printf '%s\n' "$(DEB_VERSION)" > debian/${package_prefix}somi-weasis/usr/share/${package_folder}/weasis/version

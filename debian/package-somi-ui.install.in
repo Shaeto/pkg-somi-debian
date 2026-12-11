@@ -13,4 +13,4 @@ usr/share/locale/*/*/${package_prefix}somi.mo
 usr/share/${package_folder}/web/*
 
 # systemd services
-usr/lib/systemd/system/somiui.service
+lib/systemd/system/somiui.service

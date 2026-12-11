@@ -46,12 +46,12 @@ usr/sbin/dcmsuexec
 usr/sbin/somi_daemon
 
 # systemd services
-usr/lib/systemd/system/somid.service
-usr/lib/systemd/system/somiipcd.service
-usr/lib/systemd/system/somiworkd.service
-usr/lib/systemd/system/somiauditd.service
-usr/lib/systemd/system/somiadmind.service
-usr/lib/systemd/system/somistatd.service
+lib/systemd/system/somid.service
+lib/systemd/system/somiipcd.service
+lib/systemd/system/somiworkd.service
+lib/systemd/system/somiauditd.service
+lib/systemd/system/somiadmind.service
+lib/systemd/system/somistatd.service
 
 usr/share/${package_folder}/tools/pki/*
 usr/share/${package_folder}/openapi/*
