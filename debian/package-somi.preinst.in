@@ -1,11 +1,12 @@
 #!/bin/bash
+set -e
 
 if [ "install" = "$1" ]; then
     # check if user somi is available
     /usr/bin/id somi > /dev/null 2>&1
     if [ $? -eq 1 ]; then
-        /usr/sbin/useradd -d /var/${package_folder} -r -s "/usr/sbin/nologin" somi > /dev/null 2>&1 || true
         /usr/sbin/groupadd -f somi > /dev/null 2>&1 || true
+        /usr/sbin/useradd -d /var/${package_folder} -r -s "/usr/sbin/nologin" somi > /dev/null 2>&1 || true
         mkdir -p /var/${package_folder} || true
         chown somi:somi /var/${package_folder} || true
         if [ -x /usr/sbin/usermac ] ; then
@@ -13,7 +14,7 @@ if [ "install" = "$1" ]; then
         fi
     fi
 elif [ "$1" = "upgrade" ] ; then
-    # custom upgrade actions
+    :
 fi
 
 #DEBHELPER#

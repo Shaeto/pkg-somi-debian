@@ -11,8 +11,8 @@ override_dh_auto_configure:
 
 override_dh_fixperms:
 	dh_fixperms
-	chmod 4711 debian/tmp/usr/sbin/dcmsuexec
-	chmod 0750 debian/tmp/etc/somi
+	chmod 4711 debian/${package_prefix}somi/usr/sbin/dcmsuexec
+	chmod 0750 debian/${package_prefix}somi/etc/${package_folder}
 
 override_dh_auto_install:
 	dh_auto_install

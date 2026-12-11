@@ -1,25 +1,6 @@
 #!/bin/sh
 set -e
 
-# Функция для определения контейнеризации
-is_container() {
-    if command -v systemd-detect-virt >/dev/null 2>&1; then
-        if systemd-detect-virt -c >/dev/null 2>&1; then
-            return 0
-        fi
-    fi
-
-    if [ -f /proc/1/cgroup ] && grep -qE 'docker|kubepods|containerd|lxc' /proc/1/cgroup; then
-        return 0
-    fi
-
-    if [ -f /.dockerenv ]; then
-        return 0
-    fi
-
-    return 1
-}
-
 case "$1" in
     configure)
 
@@ -64,10 +45,8 @@ case "$1" in
             /usr/sbin/a2ensite "${package_prefix}somi" >/dev/null || true
         fi
 
-        # Перезапускаем Apache (если не в контейнере)
-        if ! is_container; then
-            deb-systemd-invoke restart 'apache2.service' >/dev/null || true
-        fi
+        # Перезапускаем Apache
+        deb-systemd-invoke restart 'apache2.service' >/dev/null || true
         ;;
 
     abort-upgrade|abort-remove|abort-deconfigure)
