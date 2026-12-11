@@ -1,6 +1,12 @@
+${package_prefix}somi (4.5.0-64) unstable; urgency=low
+
+  * release 4.5.0-64
+
+ -- Evgeny Sabelskiy <evgeny.sabelskiy@yandex.ru>  Fri, 11 Dec 2026 10:53:00 +0300
+
 ${package_prefix}somi (4.5.0-63) unstable; urgency=low
 
-  * rebuild against somi-dcmtk 3.7.1.
+  * changed dependency for somi-dcmtk = 3.7.1-1
   * release 4.5.0-63
 
  -- Evgeny Sabelskiy <evgeny.sabelskiy@yandex.ru>  Thu, 10 Dec 2026 18:57:00 +0300
