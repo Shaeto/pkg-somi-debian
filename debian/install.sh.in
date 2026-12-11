@@ -50,7 +50,7 @@ mkdir -p $BUILD_ROOT/etc/cron.d
 install -m644 conf/crontab/somi_report_state $BUILD_ROOT/etc/cron.d/somi_report_state
 
 # install apache config for SOMI UI
-install -m644 conf/httpd/somi.conf $BUILD_ROOT/etc/apache2/sites-available/${package_folder}.conf
+install -m644 conf/httpd/somi.conf $BUILD_ROOT/etc/apache2/sites-available/${package_prefix}somi.conf
 install -m644 conf/httpd/somiapi.conf $BUILD_ROOT/etc/apache2/conf.d/somi.d/somiapi.conf
 install -m644 conf/httpd/http-50-api.conf $BUILD_ROOT/etc/apache2/conf.d/somi.d/http-50-api.conf
 install -m644 conf/httpd/https-50-api.conf $BUILD_ROOT/etc/apache2/conf.d/somi.d/https-50-api.conf
