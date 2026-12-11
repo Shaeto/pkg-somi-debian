@@ -60,7 +60,6 @@ case "$1" in
             fi
 
             # Перезапускаем сервисы
-            deb-systemd-invoke daemon-reload >/dev/null || true
             for srv in $SERVICES; do
                 deb-systemd-invoke restart "$srv" >/dev/null || true
             done

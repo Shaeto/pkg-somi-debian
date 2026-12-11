@@ -7,7 +7,7 @@ ROUTER_VERSION=$(dpkg-parsechangelog -S version)
 # Create the target build directory hierarchy
 mkdir -p $BUILD_ROOT/etc/${package_folder}
 mkdir -p $BUILD_ROOT/usr/{bin,sbin}
-mkdir -p $BUILD_ROOT/var/{log,run,lib}/${package_folder}
+mkdir -p $BUILD_ROOT/var/{log,lib}/${package_folder}
 mkdir -p $BUILD_ROOT/var/lib/${package_folder}/{conf,support,patches/state}
 mkdir -p $BUILD_ROOT/usr/share/${package_folder}/patches/{core,ui}
 mkdir -p $BUILD_ROOT/var/lib/${package_folder}/conf/backup
@@ -33,14 +33,14 @@ mkdir -p $BUILD_ROOT/var/lib/${package_folder}/pki/CA/private
 #install -m 755 src/somid $BUILD_ROOT/{_prefix}/bin
 
 # systemd services
-mkdir -p $BUILD_ROOT/lib/systemd/system
-install -m644 conf/systemd/somid.service $BUILD_ROOT/lib/systemd/system/somid.service
-install -m644 conf/systemd/somiipcd.service $BUILD_ROOT/lib/systemd/system/somiipcd.service
-install -m644 conf/systemd/somiworkd.service $BUILD_ROOT/lib/systemd/system/somiworkd.service
-install -m644 conf/systemd/somiauditd.service $BUILD_ROOT/lib/systemd/system/somiauditd.service
-install -m644 conf/systemd/somiadmind.service $BUILD_ROOT/lib/systemd/system/somiadmind.service
-install -m644 conf/systemd/somistatd.service $BUILD_ROOT/lib/systemd/system/somistatd.service
-install -m644 conf/systemd/somiui.service $BUILD_ROOT/lib/systemd/system/somiui.service
+mkdir -p $BUILD_ROOT/usr/lib/systemd/system
+install -m644 conf/systemd/somid.service $BUILD_ROOT/usr/lib/systemd/system/somid.service
+install -m644 conf/systemd/somiipcd.service $BUILD_ROOT/usr/lib/systemd/system/somiipcd.service
+install -m644 conf/systemd/somiworkd.service $BUILD_ROOT/usr/lib/systemd/system/somiworkd.service
+install -m644 conf/systemd/somiauditd.service $BUILD_ROOT/usr/lib/systemd/system/somiauditd.service
+install -m644 conf/systemd/somiadmind.service $BUILD_ROOT/usr/lib/systemd/system/somiadmind.service
+install -m644 conf/systemd/somistatd.service $BUILD_ROOT/usr/lib/systemd/system/somistatd.service
+install -m644 conf/systemd/somiui.service $BUILD_ROOT/usr/lib/systemd/system/somiui.service
 
 # add vendor specific dictionaries to dcmtk search path
 mkdir -p $BUILD_ROOT/usr/share/dcmtk

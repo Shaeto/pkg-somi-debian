@@ -22,14 +22,6 @@ is_container() {
 
 case "$1" in
     configure)
-        # Включаем автозапуск сервиса somiui
-        deb-systemd-helper enable 'somiui.service' >/dev/null || true
-
-        # Перезапускаем сервис (если не в контейнере)
-        if ! is_container; then
-            deb-systemd-invoke daemon-reload >/dev/null || true
-            deb-systemd-invoke restart 'somiui.service' >/dev/null || true
-        fi
 
         # Генерируем секретный ключ для сессий (если его еще нет)
         SECRET_DIR="/etc/${package_folder}"
@@ -75,6 +67,14 @@ case "$1" in
         # Перезапускаем Apache (если не в контейнере)
         if ! is_container; then
             deb-systemd-invoke restart 'apache2.service' >/dev/null || true
+        fi
+
+        # Включаем автозапуск сервиса somiui
+        deb-systemd-helper enable 'somiui.service' >/dev/null || true
+
+        # Перезапускаем сервис (если не в контейнере)
+        if ! is_container; then
+            deb-systemd-invoke restart 'somiui.service' >/dev/null || true
         fi
         ;;
 
