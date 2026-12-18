@@ -117,7 +117,7 @@ workflows:
                 fi
 
                 echo "==> Сборка deb-пакета"
-                DIST_SUFFIX=${DIST_SUFFIX} make deb
+                DIST_SUFFIX=${DIST_SUFFIX} BUILD_NPROC=8 make deb
                 rm -f build/deb/*-dbgsym_*.deb
             artifacts:
               paths:
