@@ -46,7 +46,7 @@ Build-Depends: debhelper-compat (= 13),
                libzip-dev,
                zlib1g-dev,
                libutfcpp-dev,
-               ${package_prefix}somi-libdcmtk-dev (= 3.7.1-1),
+               ${package_prefix}somi-libdcmtk-dev (>= 3.7.1-1),
                libmojolicious-perl (>= 9.31),
 # documentation
                pandoc,
@@ -57,7 +57,6 @@ Build-Depends: debhelper-compat (= 13),
                libcgi-session-perl,
                libdatetime-timezone-perl,
                libintl-perl,
-               liblocale-maketext-gettext-perl,
                perlmagick
 Standards-Version: 3.8.2
 Homepage: http://www.novoscript.ru/
@@ -134,7 +133,6 @@ Depends: zip,
 	liblwp-protocol-https-perl,
 	libhttp-message-perl,
 	libpdf-api2-perl,
-	liblocale-maketext-gettext-perl,
 	${shlibs:Depends},
 	${misc:Depends}
 Description: Shared libraries and utilities for SOMI
