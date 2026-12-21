@@ -3,13 +3,21 @@
 # Uncomment this to turn on verbose mode.
 #export DH_VERBOSE=1
 
+export DEB_BUILD_MAINT_OPTIONS = hardening=+all
+CMAKE_EXTRA_FLAGS = -DNSSOMI_PACKAGING_MAINTAINER_MODE=TRUE
+
+ifneq ($(filter pkg.somi.bookworm,$(DEB_BUILD_PROFILES)),)
+  export DEB_BUILD_MAINT_OPTIONS += optimize=-lto
+  CMAKE_EXTRA_FLAGS += -DCMAKE_INTERPROCEDURAL_OPTIMIZATION=OFF
+endif
+
 include /usr/share/dpkg/pkg-info.mk
 
 %:
 	dh $@
 
 override_dh_auto_configure:
-	dh_auto_configure -- -DNSSOMI_PACKAGING_MAINTAINER_MODE=TRUE
+	dh_auto_configure -- $(CMAKE_EXTRA_FLAGS)
 
 override_dh_fixperms:
 	dh_fixperms
