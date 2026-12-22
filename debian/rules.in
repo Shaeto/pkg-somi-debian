@@ -4,12 +4,14 @@
 #export DH_VERBOSE=1
 
 export DEB_BUILD_MAINT_OPTIONS = hardening=+all
-CMAKE_EXTRA_FLAGS = -DNSSOMI_PACKAGING_MAINTAINER_MODE=TRUE
+CMAKE_EXTRA_FLAGS = \
+        -DNSSOMI_PACKAGING_MAINTAINER_MODE=TRUE \
+        -DCMAKE_BUILD_TYPE=RelWithDebInfo
 
-ifneq ($(filter pkg.somi.bookworm,$(DEB_BUILD_PROFILES)),)
-  export DEB_BUILD_MAINT_OPTIONS += optimize=-lto
-  CMAKE_EXTRA_FLAGS += -DCMAKE_INTERPROCEDURAL_OPTIMIZATION=OFF
-endif
+#ifneq ($(filter pkg.somi.bookworm,$(DEB_BUILD_PROFILES)),)
+#  export DEB_BUILD_MAINT_OPTIONS += optimize=-lto
+#  CMAKE_EXTRA_FLAGS += -DCMAKE_INTERPROCEDURAL_OPTIMIZATION=OFF
+#endif
 
 include /usr/share/dpkg/pkg-info.mk
 
