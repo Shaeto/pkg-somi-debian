@@ -62,7 +62,7 @@ echo "Define SOMI_DEBIAN debian" > $BUILD_ROOT/etc/apache2/conf.d/somi.d/general
 
 # install somi logrotate config
 mkdir -p $BUILD_ROOT/etc/logrotate.d
-install -m644 conf/logrotate/somilog $BUILD_ROOT/etc/logrotate.d/somilog
+install -m644 conf/logrotate/somi $BUILD_ROOT/etc/logrotate.d/somi
 # install somi openssl configuration
 install -m644 conf/openssl/openssl.conf $BUILD_ROOT/var/lib/${package_folder}/pki/openssl.conf
 # install list of remote support servers

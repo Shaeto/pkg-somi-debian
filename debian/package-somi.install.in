@@ -1,6 +1,6 @@
 # configs
 etc/cron.d/somi_report_state
-etc/logrotate.d/somilog
+etc/logrotate.d/somi
 # var/lib/${package_folder}/pki/tls/certs/*
 var/lib/${package_folder}/pki/openssl.conf
 var/lib/${package_folder}/pki/tls/dh_1024_default.pem
