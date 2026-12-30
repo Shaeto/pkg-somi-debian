@@ -8,15 +8,12 @@ var/lib/${package_folder}/pki/tls/dh_2048_default.pem
 var/lib/${package_folder}/pki/tls/dh_4096_default.pem
 var/lib/${package_folder}/conf/loglevels.xml
 var/lib/${package_folder}/conf/logfactory.yml
-var/lib/${package_folder}/conf/backup.xml
 var/lib/${package_folder}/conf/database.xml
 var/lib/${package_folder}/conf/logger.cfg
 var/lib/${package_folder}/conf/tagMetaTable.xml
 var/lib/${package_folder}/support/*
 # var/lib/${package_folder}/scripts/${package_folder}/*
 var/lib/${package_folder}/deployed
-var/lib/${package_folder}/conf/hl7templates/*
-var/lib/${package_folder}/conf/templates/*
 
 # somi apps
 usr/bin/somi_gen_stats
