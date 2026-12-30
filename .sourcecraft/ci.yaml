@@ -32,6 +32,9 @@ workflows:
       REGISTRY_KEY_URL:
         type: string
         required: true
+      DEB_BUILD_PROFILES:
+        type: string
+        required: true
       GPG_CODESIGN_KEY_BASE64:
         type: string
         default: ""
@@ -51,6 +54,7 @@ workflows:
       REGISTRY_HOST: ${{ inputs.REGISTRY_HOST }}
       REGISTRY_URL: ${{ inputs.REGISTRY_URL }}
       REGISTRY_KEY_URL: ${{ inputs.REGISTRY_KEY_URL }}
+      DEB_BUILD_PROFILES: ${{ inputs.DEB_BUILD_PROFILES }}
     tasks:
       - name: build-deb-task
         cubes:
@@ -166,6 +170,7 @@ workflows:
     uses: build-deb-template
     with:
       DISTRO: "alse1.8"
+      DEB_BUILD_PROFILES: "pkg.somi.bookworm"
       BASE_IMAGE: "registry.astralinux.ru/library/astra/ubi18:latest"
       REGISTRY_HOST: "registry.yandexcloud.net"
       REGISTRY_URL: "https://registry.yandexcloud.net/debian/cn1opanr3c57rsgectr8"
@@ -178,6 +183,7 @@ workflows:
     uses: build-deb-template
     with:
       DISTRO: "trixie"
+      DEB_BUILD_PROFILES: "pkg.somi.trixie"
       BASE_IMAGE: "debian:trixie-slim"
       REGISTRY_HOST: "registry.yandexcloud.net"
       REGISTRY_URL: "https://registry.yandexcloud.net/debian/cn1msvccdkf8i0r99q2r"
