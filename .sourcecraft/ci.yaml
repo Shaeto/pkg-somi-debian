@@ -172,3 +172,13 @@ workflows:
       REGISTRY_KEY_URL: "https://sourcecraft.dev/api/file/novoscript/novoscript/keys/novoscript_deb_2026_yandex_cloud_registry_pub.asc?rev=master"
       #GPG_CODESIGN_KEY_BASE64: ${{ secrets.GPG_CODESIGN_KEY_BASE64 }}
       #GPG_CODESIGN_KEY_PASS: ${{ secrets.GPG_CODESIGN_KEY_PASS }}
+
+  build-debian-trixie:
+    runs_on: self-hosted
+    uses: build-deb-template
+    with:
+      DISTRO: "trixie"
+      BASE_IMAGE: "debian:trixie-slim"
+      REGISTRY_HOST: "registry.yandexcloud.net"
+      REGISTRY_URL: "https://registry.yandexcloud.net/debian/cn1msvccdkf8i0r99q2r"
+      REGISTRY_KEY_URL: "https://sourcecraft.dev/api/file/novoscript/novoscript/keys/novoscript_deb_2026_yandex_cloud_registry_pub.asc?rev=master"
