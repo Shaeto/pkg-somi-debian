@@ -98,7 +98,7 @@ workflows:
                   dpkg-dev devscripts debhelper sudo make gawk equivs
 
                 echo "==> Подготовка окружения подписи (если предоставлен секрет)"
-                if [ -n "${GPG_CODESIGN_KEY_BASE64:-}" ] ; then
+                if [ "${#GPG_CODESIGN_KEY_BASE64}" -gt 1 ] ; then
                   mkdir -p ~/.gnupg
                   chmod 700 ~/.gnupg
                   echo "${GPG_CODESIGN_KEY_BASE64}" | base64 -d | gpg --batch --import
